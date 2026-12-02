@@ -65,6 +65,12 @@ details.item > summary::-webkit-details-marker{display:none}
 .s-line{margin:0;color:var(--sub);max-width:72ch}
 .s-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tag{font:500 12px/1 var(--mono);padding:6px 8px;border-radius:6px;background:#F1F3F6;color:var(--ink)}
+.more{display:flex;align-items:center;gap:10px;font:500 13.5px var(--sans);color:var(--blue);white-space:nowrap;margin-top:2px}
+.lbl-close{display:none}
+details[open] .lbl-open{display:none}
+details[open] .lbl-close{display:inline}
+.more .chev{margin-top:0;border-color:#C9D3F6;color:var(--blue)}
+details.item > summary:hover .more .chev{background:#F2F5FF}
 .chev{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;margin-top:2px;color:var(--sub);transition:transform .2s}
 details[open] .chev{transform:rotate(180deg)}
 details.item > summary:hover .s-title{color:var(--blue)}
@@ -127,6 +133,7 @@ footer p{margin:0;color:var(--sub)}
 .mono{font:400 13px/1.8 var(--mono);color:var(--faint);max-width:46ch}
 
 @media (max-width:900px){
+  .lbl-open,.lbl-close,details[open] .lbl-close{display:none}
   .wrap{padding:0 18px}
   .hero{padding:52px 0 28px}
   .top nav{display:none}
@@ -168,7 +175,7 @@ footer p{margin:0;color:var(--sub)}
     <div><span class="n">5</span><h3>Evaluation</h3><p>Benches from real usage, golden sets, paired statistics.</p><span class="w">EDF · thesis · Compar:IA</span></div>
     <div><span class="n">6</span><h3>Production</h3><p>Environments, CI, guardrails, traces, orchestration.</p><span class="w">EDF · Andera · SecOps</span></div>
   </div>
-  <p class="chain-cap">Each step below is clickable: open a project to see its architecture, full stack and results.</p>
+  <p class="chain-cap">Click any experience or project below to open its architecture, full stack and results.</p>
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
@@ -183,7 +190,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">An agentic analyst for energy traders: it finds the concept across thousands of pages of documentation, picks the right table among several hundred, computes, charts and cites every number. Architecture chosen through research on real usage.</p>
         <div class="s-tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">bge-m3</span><span class="tag">SQLite FTS5</span><span class="tag">hybrid retrieval</span><span class="tag">pandas · SQL</span><span class="tag">GitHub Actions</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <div class="grid2">
@@ -355,7 +362,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">Only engineer in a new Digital &amp; Data team: built the data platform from scratch (about 30 sources, 150+ dbt models, ~200 daily users), then wired AI agents into its gold layer.</p>
         <div class="s-tags"><span class="tag">Airbyte</span><span class="tag">S3</span><span class="tag">PySpark</span><span class="tag">dbt</span><span class="tag">PostgreSQL</span><span class="tag">Airflow · MWAA</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Dust</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <div class="grid2">
@@ -453,7 +460,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">Client-facing data science across several clients: campaign forecasting for esports channels on each client's data, and a logo-detection tool for images.</p>
         <div class="s-tags"><span class="tag">forecasting</span><span class="tag">statistics</span><span class="tag">machine learning</span><span class="tag">computer vision</span><span class="tag">client delivery</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <div class="grid2">
@@ -489,7 +496,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">Search-R1 agents against fixed RAG, ReAct and IRCoT harnesses, then each RL checkpoint against its own base model with paired pass@k, to tell whether RL widens what an agent can solve or only makes it more reliable.</p>
         <div class="s-tags"><span class="tag">Search-R1</span><span class="tag">Qwen2.5-3B</span><span class="tag">vLLM</span><span class="tag">TRL · GRPO</span><span class="tag">BM25 · E5 · FAISS</span><span class="tag">pass@k</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <p>Preprint being submitted to arXiv, endorsed by my thesis supervisor. Part 2 is still running.</p>
@@ -546,7 +553,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">Fifteen lexical, dense and hybrid retrievers on 2,225 pages and 308 queries in six languages. Hybrid reaches nDCG@10 0.610 at 33 ms, against 0.622 at 5.6 s with a reranker.</p>
         <div class="s-tags"><span class="tag">BM25</span><span class="tag">BGE-M3</span><span class="tag">Solon</span><span class="tag">CSLS</span><span class="tag">bootstrap tests</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <div class="fig" style="margin-top:8px"><svg viewBox="0 0 1000 200" role="img" aria-label="A query in one of six languages, optionally rewritten by a local LLM, goes to a lexical BM25 retriever and a dense encoder. A weighted fusion tuned per language combines them, an optional reranker reorders, and the top ten pages are returned. Hybrid reaches nDCG@10 0.610 at 33 milliseconds; with the reranker 0.622 at 5.6 seconds.">
@@ -582,7 +589,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">Self-attribution across 13 open models from 7 families. First results on Gemma sit near chance, even at 27B.</p>
         <div class="s-tags"><span class="tag">NVIDIA NIM</span><span class="tag">13 models</span><span class="tag">LLM evaluation</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <ul>
@@ -601,7 +608,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">Goodhart effects in the French public LLM arena: no stylistic convergence on a fixed cohort, but a measurable vulnerability to formatting and length.</p>
         <div class="s-tags"><span class="tag">Bradley-Terry</span><span class="tag">LLM-as-judge</span><span class="tag">counterfactuals</span><span class="tag">Hugging Face datasets</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <ul>
@@ -626,7 +633,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">A self-correcting LangGraph agent that triages security scanner findings and drafts fixes and tickets, with a golden-dataset evaluation including prompt-injection cases.</p>
         <div class="s-tags"><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">Qdrant</span><span class="tag">bge-m3</span><span class="tag">Ollama · Mistral</span><span class="tag">GitHub Actions</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <div class="fig" style="margin-top:8px"><svg viewBox="0 0 1000 230" role="img" aria-label="A LangGraph pipeline: ingest scanner output, classify, retrieve CVE and OWASP context from Qdrant, rerank, analyse with an LLM, self-critique with a loop back to analysis, remediate with a fix and a ticket, validate against a schema.">
@@ -666,7 +673,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">A deterministic sandbox for tool selection with unseen-tool transfer tasks and a stagnation metric. A QLoRA run of Qwen3-1.7B failed to transfer where a keyword baseline succeeded: the benchmark needs harder tasks.</p>
         <div class="s-tags"><span class="tag">Qwen3-1.7B</span><span class="tag">QLoRA</span><span class="tag">evaluation design</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <ul>
@@ -685,7 +692,7 @@ footer p{margin:0;color:var(--sub)}
         <p class="s-line">A point-in-time research pipeline on S&amp;P 500 constituents from 2010 to 2025, built on free data only, with look-ahead tests and pre-registered signal tests.</p>
         <div class="s-tags"><span class="tag">SEC XBRL</span><span class="tag">Fama-French</span><span class="tag">deflated Sharpe</span></div>
       </div>
-      <span class="chev" aria-hidden="true">▾</span>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
       <ul>
