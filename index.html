@@ -180,8 +180,8 @@ footer p{margin:0;color:var(--sub)}
       <div>
         <p class="s-title">EDF Trading · Applied AI Engineer</p>
         <p class="s-meta">Optimisation &amp; Trading division · Paris · 2026 – now</p>
-        <p class="s-line">An agentic analyst for energy traders: it finds the concept in 4,000+ pages of documentation, picks the right table among 698, computes, charts and cites every number. Architecture chosen through research on real usage.</p>
-        <div class="s-tags"><span class="tag">Google ADK</span><span class="tag">Gemini · LiteLLM</span><span class="tag">bge-m3</span><span class="tag">SQLite FTS5</span><span class="tag">hybrid retrieval</span><span class="tag">pandas · SQL</span><span class="tag">GitHub Actions</span></div>
+        <p class="s-line">An agentic analyst for energy traders: it finds the concept across thousands of pages of documentation, picks the right table among several hundred, computes, charts and cites every number. Architecture chosen through research on real usage.</p>
+        <div class="s-tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">bge-m3</span><span class="tag">SQLite FTS5</span><span class="tag">hybrid retrieval</span><span class="tag">pandas · SQL</span><span class="tag">GitHub Actions</span></div>
       </div>
       <span class="chev" aria-hidden="true">▾</span>
     </summary>
@@ -189,11 +189,11 @@ footer p{margin:0;color:var(--sub)}
       <div class="grid2">
         <div>
           <h4>Context</h4>
-          <p>Analysts at the trading optimisation division needed answers from the data lake (market prices, production, balancing, time series at 10 s to daily) without writing queries or reading thousands of pages. At the start, 292 of the tables had no description at all.</p>
+          <p>Analysts at the trading optimisation division needed answers from the data lake (market prices, production, balancing, time series at 10 s to daily) without writing queries or reading thousands of pages. At the start, a large share of the tables had no description at all.</p>
           <h4>What I built</h4>
           <ul>
-            <li>The full assistant, read-only by design: agent loop, typed tools, knowledge layer, retrieval, computation, charts, web interface behind the company SSO.</li>
-            <li>A two-level knowledge layer: 235 reviewed semantic cards (every column with its unit, grain, business rules, pitfalls, a ready-made join) over 2,232 raw documents.</li>
+            <li>The full assistant, read-only by design: agent loop, typed tools, knowledge layer, retrieval, computation, charts and a web interface.</li>
+            <li>A two-level knowledge layer: reviewed semantic cards (every column with its unit, grain, business rules, pitfalls, a ready-made join) over the full raw documentation.</li>
             <li>A five-stage table resolver mixing lexical and dense signals, where meaning can confirm a table but never choose it alone.</li>
             <li>A four-tier memory that keeps raw data out of the model context.</li>
           </ul>
@@ -219,7 +219,7 @@ footer p{margin:0;color:var(--sub)}
       <rect class="box out" x="20" y="300" width="150" height="80" rx="8"/><text class="out-t" x="34" y="328">Answer</text><text class="out-s" x="34" y="348">text, chart, report</text><text class="out-s" x="34" y="363">source per number</text>
       <rect class="grp" x="210" y="20" width="330" height="380" rx="10"/><text class="g" x="226" y="42">agent core · Google ADK</text>
       <rect class="box" x="230" y="58" width="290" height="62" rx="8"/><text class="t" x="246" y="84">Conversation state</text><text class="s" x="246" y="104">tables, results, charts, pending question</text>
-      <rect class="box llm" x="230" y="140" width="290" height="72" rx="8"/><text class="t" x="246" y="166">Planner LLM</text><text class="s" x="246" y="186">Gemini via internal gateway (LiteLLM)</text><text class="s" x="246" y="201">Pydantic-validated tool arguments</text>
+      <rect class="box llm" x="230" y="140" width="290" height="72" rx="8"/><text class="t" x="246" y="166">Planner LLM</text><text class="s" x="246" y="186">Gemini, typed tool calls</text><text class="s" x="246" y="201">Pydantic-validated tool arguments</text>
       <rect class="box code" x="230" y="232" width="290" height="62" rx="8"/><text class="t" x="246" y="258">Typed tool router</text><text class="s" x="246" y="278">10 tools, schemas, call budgets</text>
       <rect class="box code" x="230" y="314" width="290" height="62" rx="8"/><text class="t" x="246" y="340">Provenance guard</text><text class="s" x="246" y="360">code writes numbers; unsourced removed</text>
       <path class="e" d="M375,120V138" marker-end="url(#m1)"/><path class="e" d="M375,212V230" marker-end="url(#m1)"/><path class="e" d="M375,294V312" marker-end="url(#m1)"/>
@@ -232,7 +232,7 @@ footer p{margin:0;color:var(--sub)}
       <path class="e" d="M520,263C555,263 555,72 588,72" marker-end="url(#m1)"/><path class="e" d="M520,263C555,263 555,162 588,162" marker-end="url(#m1)"/><path class="e" d="M520,263C555,263 555,252 588,252" marker-end="url(#m1)"/><path class="e" d="M520,263C555,263 555,342 588,342" marker-end="url(#m1)"/>
       <path class="e d" d="M690,288V304" marker-end="url(#m1)"/>
       <path class="e d" d="M590,360C560,360 555,352 522,352" marker-end="url(#m1)"/>
-      <rect class="box data" x="830" y="36" width="150" height="72" rx="8"/><text class="t" x="846" y="62">Documentation</text><text class="s" x="846" y="82">chunks + vectors</text><text class="s" x="846" y="97">internal wiki</text>
+      <rect class="box data" x="830" y="36" width="150" height="72" rx="8"/><text class="t" x="846" y="62">Documentation</text><text class="s" x="846" y="82">chunks + vectors</text><text class="s" x="846" y="97">documentation</text>
       <rect class="box data" x="830" y="126" width="150" height="72" rx="8"/><text class="t" x="846" y="152">Business catalogue</text><text class="s" x="846" y="172">table cards</text><text class="s" x="846" y="187">glossary</text>
       <rect class="box data" x="830" y="216" width="150" height="72" rx="8"/><text class="t" x="846" y="242">Data lake</text><text class="s" x="846" y="262">market time series</text><text class="s" x="846" y="277">read-only access</text>
       <path class="e" d="M790,72H828" marker-end="url(#m1)"/><path class="e" d="M790,162H828" marker-end="url(#m1)"/><path class="e" d="M790,252H828" marker-end="url(#m1)"/>
@@ -242,19 +242,19 @@ footer p{margin:0;color:var(--sub)}
       <h4>Knowledge layer and table resolution</h4>
       <div class="fig" style="margin-top:0">
         <div class="cap"><span>two-level knowledge, three indexes, five-stage resolver</span><span>score = IDF overlap + 150 / (60 + dense rank)</span></div>
-        <svg viewBox="0 0 1000 500" role="img" aria-label="Sources (1,966 wiki pages, 266 Confluence specifications, schemas of 698 tables) are compiled into two knowledge levels: 235 reviewed semantic cards and 2,232 raw documents. They feed three indexes: SQLite FTS5 over 5,041 sections, bge-m3 dense vectors over 2,516 chunks, and an inverted word-to-table index. The table resolver runs five stages: decompose the question into entity and measure, normalise domain abbreviations, score with IDF-weighted lexical overlap plus a reciprocal-rank bonus from the dense ranking, decide only with lexical evidence that meaning can confirm, then rerank on column fit and add sibling tables. It returns a card with a join pattern, or asks the analyst a question.">
+        <svg viewBox="0 0 1000 500" role="img" aria-label="Sources (data wiki, specifications, table schemas) are compiled into two knowledge levels: reviewed semantic cards and the raw documentation. They feed three indexes: a SQLite FTS5 full-text index, a bge-m3 dense index and an inverted word-to-table index. The table resolver runs five stages: decompose the question into entity and measure, normalise domain abbreviations, score with IDF-weighted lexical overlap plus a reciprocal-rank bonus from the dense ranking, decide only with lexical evidence that meaning can confirm, then rerank on column fit and add sibling tables. It returns a card with a join pattern, or asks the analyst a question.">
       <defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
       <text class="g" x="20" y="28">sources</text>
-      <rect class="box" x="20" y="44" width="170" height="64" rx="8"/><text class="t" x="34" y="70">Data wiki</text><text class="s" x="34" y="90">1,966 pages</text>
-      <rect class="box" x="20" y="124" width="170" height="64" rx="8"/><text class="t" x="34" y="150">Confluence specs</text><text class="s" x="34" y="170">266 pages</text>
-      <rect class="box" x="20" y="204" width="170" height="64" rx="8"/><text class="t" x="34" y="230">Physical schemas</text><text class="s" x="34" y="250">698 tables, 426 live</text>
+      <rect class="box" x="20" y="44" width="170" height="64" rx="8"/><text class="t" x="34" y="70">Data wiki</text><text class="s" x="34" y="90">tables, concepts</text>
+      <rect class="box" x="20" y="124" width="170" height="64" rx="8"/><text class="t" x="34" y="150">Specifications</text><text class="s" x="34" y="170">business, BI models</text>
+      <rect class="box" x="20" y="204" width="170" height="64" rx="8"/><text class="t" x="34" y="230">Physical schemas</text><text class="s" x="34" y="250">hundreds of tables</text>
       <text class="g" x="230" y="28">two-level knowledge</text>
-      <rect class="box data" x="230" y="44" width="220" height="104" rx="8"/><text class="t" x="246" y="70">L1 · semantic cards</text><text class="s" x="246" y="90">235 reviewed, &lt; 4k chars</text><text class="s" x="246" y="105">every column with its unit</text><text class="s" x="246" y="120">grain, rules, pitfalls</text><text class="s" x="246" y="135">ready-made join pattern</text>
-      <rect class="box data" x="230" y="164" width="220" height="104" rx="8"/><text class="t" x="246" y="190">L2 · raw documentation</text><text class="s" x="246" y="210">2,232 files, lossless</text><text class="s" x="246" y="225">formulas, DDL, BI measures</text><text class="s" x="246" y="240">opened only to go deeper</text><text class="s" x="246" y="255">multi-linked to each card</text>
+      <rect class="box data" x="230" y="44" width="220" height="104" rx="8"/><text class="t" x="246" y="70">L1 · semantic cards</text><text class="s" x="246" y="90">reviewed, compact</text><text class="s" x="246" y="105">every column with its unit</text><text class="s" x="246" y="120">grain, rules, pitfalls</text><text class="s" x="246" y="135">ready-made join pattern</text>
+      <rect class="box data" x="230" y="164" width="220" height="104" rx="8"/><text class="t" x="246" y="190">L2 · raw documentation</text><text class="s" x="246" y="210">full sources, lossless</text><text class="s" x="246" y="225">formulas, DDL, BI measures</text><text class="s" x="246" y="240">opened only to go deeper</text><text class="s" x="246" y="255">multi-linked to each card</text>
       <path class="e" d="M190,76H228" marker-end="url(#m7)"/><path class="e" d="M190,156C210,156 210,100 228,100" marker-end="url(#m7)"/><path class="e" d="M190,236C210,236 210,216 228,216" marker-end="url(#m7)"/>
       <text class="g" x="490" y="28">indexes</text>
-      <rect class="box code" x="490" y="44" width="190" height="64" rx="8"/><text class="t" x="506" y="70">Full-text FTS5</text><text class="s" x="506" y="90">5,041 sections, BM25</text>
-      <rect class="box llm" x="490" y="124" width="190" height="64" rx="8"/><text class="t" x="506" y="150">Dense bge-m3</text><text class="s" x="506" y="170">2,516 chunks · 1024-d</text>
+      <rect class="box code" x="490" y="44" width="190" height="64" rx="8"/><text class="t" x="506" y="70">Full-text FTS5</text><text class="s" x="506" y="90">sections, BM25</text>
+      <rect class="box llm" x="490" y="124" width="190" height="64" rx="8"/><text class="t" x="506" y="150">Dense bge-m3</text><text class="s" x="506" y="170">chunks, cosine</text>
       <rect class="box code" x="490" y="204" width="190" height="64" rx="8"/><text class="t" x="506" y="230">Inverted index</text><text class="s" x="506" y="250">word → tables, ~1 ms</text>
       <path class="e" d="M450,96C470,96 470,76 488,76" marker-end="url(#m7)"/><path class="e" d="M450,96C470,96 470,156 488,156" marker-end="url(#m7)"/><path class="e" d="M450,216C470,216 470,236 488,236" marker-end="url(#m7)"/>
       <rect class="grp" x="720" y="14" width="270" height="420" rx="10"/><text class="g" x="736" y="36">table resolver · find_table</text>
@@ -270,7 +270,7 @@ footer p{margin:0;color:var(--sub)}
       <path class="e" d="M820,386V444" marker-end="url(#m7)"/><path class="e d" d="M900,386V444" marker-end="url(#m7)"/>
       <text class="s" x="20" y="320">Profiles are hierarchical: table → columns and sub-metrics → documented values,</text>
       <text class="s" x="20" y="337">so trading jargon reaches the right table without a hand-written dictionary.</text>
-      <text class="s" x="20" y="371">100% of cards linked to Confluence, 99% to several pages and to the wiki DDL.</text>
+      <text class="s" x="20" y="371">Each card is linked to its specifications and to the table definitions.</text>
       <text class="s" x="20" y="388">Every setting is measured on table-bench, built from real analyst questions;</text>
       <text class="s" x="20" y="405">two abbreviation rules were removed because each lost a real case.</text>
     </svg>
@@ -284,7 +284,7 @@ footer p{margin:0;color:var(--sub)}
       <rect class="box llm" x="20" y="20" width="220" height="110" rx="8"/><text class="t" x="36" y="46">1 · Context</text><text class="s" x="36" y="68">ADK window</text><text class="s" x="36" y="84">≤ 50 tool calls / message</text><text class="s" x="36" y="100">temp state reset each turn</text>
       <rect class="box" x="265" y="20" width="220" height="110" rx="8"/><text class="t" x="281" y="46">2 · Episodic</text><text class="s" x="281" y="68">resolved tables</text><text class="s" x="281" y="84">pending choices, “resume”</text><text class="s" x="281" y="100">anti-loop signatures</text>
       <rect class="box code" x="510" y="20" width="220" height="110" rx="8"/><text class="t" x="526" y="46">3 · Out of context</text><text class="s" x="526" y="68">results as Parquet</text><text class="s" x="526" y="84">model sees pointers</text><text class="s" x="526" y="100">and summary cards only</text>
-      <rect class="box data" x="755" y="20" width="225" height="110" rx="8"/><text class="t" x="771" y="46">4 · Long-term semantic</text><text class="s" x="771" y="68">master catalogue</text><text class="s" x="771" y="84">235 cards, vectors</text><text class="s" x="771" y="100">full-text index</text>
+      <rect class="box data" x="755" y="20" width="225" height="110" rx="8"/><text class="t" x="771" y="46">4 · Long-term semantic</text><text class="s" x="771" y="68">master catalogue</text><text class="s" x="771" y="84">cards, vectors</text><text class="s" x="771" y="100">full-text index</text>
       <path class="e" d="M240,75H263" marker-end="url(#m8)"/><path class="e" d="M485,75H508" marker-end="url(#m8)"/><path class="e" d="M730,75H753" marker-end="url(#m8)"/>
     </svg>
       </div>
@@ -336,13 +336,13 @@ footer p{margin:0;color:var(--sub)}
 
       <h4>Full stack</h4>
       <table class="stack">
-        <tr><td>Models</td><td>Gemini through the internal LLM gateway (LiteLLM); bge-m3-custom-fr embeddings, 1024-d</td></tr>
+        <tr><td>Models</td><td>Gemini; bge-m3 embeddings</td></tr>
         <tr><td>Agent</td><td>Google ADK, Pydantic-validated tool arguments, 10 typed tools, three toolset modes (typed, code, hybrid)</td></tr>
-        <tr><td>Retrieval</td><td>SQLite FTS5 over 5,041 sections, dense index over 2,516 chunks, inverted word-to-table index, reciprocal-rank fusion, column-fit reranking</td></tr>
-        <tr><td>Knowledge</td><td>235 JSON semantic cards (Pydantic), master catalogue of 698 tables, multi-linked wiki and Confluence pages, MCP Confluence connector for enrichment</td></tr>
+        <tr><td>Retrieval</td><td>SQLite FTS5 full-text index, bge-m3 dense index, inverted word-to-table index, reciprocal-rank fusion, column-fit reranking</td></tr>
+        <tr><td>Knowledge</td><td>JSON semantic cards validated with Pydantic, a master catalogue of the data lake, multi-linked documentation pages</td></tr>
         <tr><td>Computation</td><td>Closed pandas pipeline (26 operations), SELECT-only in-memory SQLite checked on the syntax tree, Python sandbox, Parquet result store, Plotly charts</td></tr>
         <tr><td>Guardrails</td><td>Pre-LLM write-intent filter, numeric critic (0.5% tolerance, unsourced numbers masked), calendar audit incl. daylight-saving days, personal data masking</td></tr>
-        <tr><td>Production</td><td>Staging by default, production behind an explicit flag; web app behind the company SSO; GitHub Actions running lint and the offline test suite on every push and pull request; JSONL traces and a provenance card per answer</td></tr>
+        <tr><td>Production</td><td>Staging by default, production behind an explicit flag; GitHub Actions running lint and the offline test suite on every push and pull request; JSONL traces and a provenance card per answer</td></tr>
       </table>
     </div>
   </details>
