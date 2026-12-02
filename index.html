@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentin Proux · Applied AI &amp; Data Engineer</title>
+<meta name="description" content="Valentin Proux, Applied AI & Data Engineer: data platforms, retrieval, LLM agents, evaluation and production, end to end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111827; --sub:#4B5563; --faint:#8A93A6; --line:#E5E7EB; --panel:#F8F9FB; --blue:#3557E8;
+  --sans:"Geist", system-ui, -apple-system, sans-serif; --mono:"Geist Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.top b{font-weight:600}
+.top nav{display:flex;gap:22px;font-size:14.5px}
+.top nav a{color:var(--sub)}
+.top nav a:hover{color:var(--ink);text-decoration:none}
+
+.hero{padding:88px 0 40px}
+.title{font:500 14px var(--mono);color:var(--blue);margin:0 0 14px}
+.hero h1{font-size:clamp(34px,4.8vw,54px);line-height:1.07;letter-spacing:-.03em;font-weight:700;margin:0;max-width:20ch}
+.hero .sub{font-size:18px;color:var(--sub);max-width:64ch;margin:22px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:15px;background:#fff}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn:hover{text-decoration:none;border-color:var(--ink)}
+
+/* the chain */
+.chain{margin:56px 0 0;display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chain > div{padding:16px 16px 18px;border-right:1px solid var(--line);position:relative;background:#fff}
+.chain > div:last-child{border-right:0}
+.chain > div:not(:last-child)::after{content:"";position:absolute;right:-6px;top:22px;width:10px;height:10px;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg);z-index:1}
+.chain .n{font:500 12px var(--mono);color:var(--faint)}
+.chain h3{font-size:15px;margin:4px 0 6px;font-weight:600}
+.chain p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.45}
+.chain .w{display:block;margin-top:10px;font:500 11.5px/1.5 var(--mono);color:var(--blue)}
+.chain-cap{font-size:13.5px;color:var(--faint);margin:10px 0 0}
+
+/* sections */
+section.sec{padding:72px 0 8px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:28px;letter-spacing:-.02em;margin:0;font-weight:700}
+.toggle{font:500 13.5px var(--sans);color:var(--sub);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.toggle:hover{border-color:var(--ink);color:var(--ink)}
+
+/* accordion */
+details.item{border-top:1px solid var(--line)}
+details.item:last-of-type{border-bottom:1px solid var(--line)}
+details.item > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start;padding:22px 4px}
+details.item > summary::-webkit-details-marker{display:none}
+.s-title{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0}
+.s-meta{font:500 13px var(--mono);color:var(--faint);margin:4px 0 8px}
+.s-line{margin:0;color:var(--sub);max-width:72ch}
+.s-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font:500 12px/1 var(--mono);padding:6px 8px;border-radius:6px;background:#F1F3F6;color:var(--ink)}
+.chev{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;margin-top:2px;color:var(--sub);transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
+details.item > summary:hover .s-title{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+
+.body{padding:4px 4px 40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.body h4{font-size:13px;font-family:var(--mono);font-weight:500;color:var(--faint);margin:28px 0 10px}
+.body h4:first-child{margin-top:8px}
+.body p{margin:0 0 12px;max-width:76ch}
+.body ul{margin:0;padding-left:18px}
+.body li{margin:0 0 7px}
+
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px;overflow-x:auto;margin-top:14px}
+.fig svg{display:block;width:100%;height:auto;min-width:760px}
+.cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 12.5px/1.4 var(--mono);color:var(--faint);margin:0 0 10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1.5px solid}
+
+table.stack{width:100%;border-collapse:collapse;font-size:14.5px}
+.stack td{padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+.stack td:first-child{font:500 12.5px var(--mono);color:var(--faint);width:150px;padding-top:11px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp th{text-align:left;font:500 12.5px var(--mono);color:var(--faint);padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+.cmp td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--sub)}
+.cmp td:first-child{color:var(--ink);font-weight:500}
+.cmp td.n{font:500 14px var(--mono);color:var(--ink);white-space:nowrap}
+.cmp tr.win td{background:#F2F5FF}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi strong{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.kpi span{display:block;font-size:13.5px;color:var(--sub);margin-top:4px;line-height:1.4}
+.note{font-size:13px;color:var(--faint);margin:10px 0 0}
+.badge{display:inline-block;font:500 12px var(--mono);color:#0F6B4E;background:#E7F6EF;border-radius:6px;padding:3px 8px;vertical-align:2px;margin-left:8px}
+
+/* svg vocabulary */
+.box{fill:#fff;stroke:#C9D0DA;stroke-width:1}
+.box.llm{fill:#EEF2FF;stroke:#5B78F0}
+.box.code{fill:#EEF8F3;stroke:#3FA27A}
+.box.data{fill:#F4F1FF;stroke:#8576EC}
+.box.esg{fill:#FFF6E8;stroke:#D99A3A}
+.box.out{fill:#111827;stroke:#111827}
+.grp{fill:#fff;fill-opacity:.55;stroke:#C9D0DA;stroke-dasharray:4 4}
+.t{fill:#111827;font:600 13px var(--sans)}
+.s{fill:#5B6472;font:400 11px var(--mono)}
+.g{fill:#8A93A6;font:500 11px var(--mono)}
+.out-t{fill:#fff;font:600 13px var(--sans)}
+.out-s{fill:#C7CDD8;font:400 11px var(--mono)}
+.big{fill:#111827;font:700 15px var(--sans)}
+.e{fill:none;stroke:#8A93A6;stroke-width:1.2}
+.e.d{stroke-dasharray:4 4}
+.axis{stroke:#D5DAE1;stroke-width:1}
+.b1{fill:#CDD4E1}.b2{fill:#8E9AB5}.b1.rl{fill:#A9B9F7}.b2.rl{fill:#3557E8}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:48px 0 72px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer h2{font-size:24px;margin:0 0 6px}
+footer p{margin:0;color:var(--sub)}
+.mono{font:400 13px/1.8 var(--mono);color:var(--faint);max-width:46ch}
+
+@media (max-width:900px){
+  .wrap{padding:0 18px}
+  .hero{padding:52px 0 28px}
+  .top nav{display:none}
+  .chain{grid-template-columns:1fr 1fr}
+  .chain > div{border-bottom:1px solid var(--line)}
+  .chain > div::after{display:none}
+  .grid2,.kpis{grid-template-columns:1fr;gap:16px}
+  .stack td:first-child{width:110px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <b>Valentin Proux</b>
+    <nav aria-label="Sections"><a href="#chain">Overview</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="title">Applied AI &amp; Data Engineer</p>
+  <h1>From raw company data to AI agents people use, built end to end.</h1>
+  <p class="sub">I build the whole chain: the data platform, the knowledge and retrieval layer, the agents, the evaluation, and the path to production. Currently at EDF Trading; previously Andera Partners and Data Clutcher. MSc Information Systems Engineering &amp; Artificial Intelligence, Université Paris Dauphine-PSL.</p>
+  <div class="cta">
+    <a class="btn primary" href="#experience">See the work</a>
+    <a class="btn" href="https://github.com/vqlentinn">GitHub</a>
+    <a class="btn" href="mailto:valentinn.prx@gmail.com">Email</a>
+  </div>
+
+  <div class="chain" id="chain" aria-label="The chain I work across">
+    <div><span class="n">1</span><h3>Data platform</h3><p>Ingestion, storage, transformations, a governed gold layer.</p><span class="w">Andera</span></div>
+    <div><span class="n">2</span><h3>Knowledge layer</h3><p>Semantic cards, catalogues, documentation linked to tables.</p><span class="w">EDF</span></div>
+    <div><span class="n">3</span><h3>Retrieval</h3><p>Full-text, dense and hybrid search, rank fusion, reranking.</p><span class="w">EDF · RAG study · SecOps</span></div>
+    <div><span class="n">4</span><h3>Models &amp; agents</h3><p>Tool use, memory, single vs multi-agent, MCP, RL-trained agents.</p><span class="w">EDF · Andera · thesis</span></div>
+    <div><span class="n">5</span><h3>Evaluation</h3><p>Benches from real usage, golden sets, paired statistics.</p><span class="w">EDF · thesis · Compar:IA</span></div>
+    <div><span class="n">6</span><h3>Production</h3><p>Environments, CI, guardrails, traces, orchestration.</p><span class="w">EDF · Andera · SecOps</span></div>
+  </div>
+  <p class="chain-cap">Each step below is clickable: open a project to see its architecture, full stack and results.</p>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="sec" id="experience" aria-labelledby="exp-h">
+  <div class="sec-h"><h2 id="exp-h">Experience</h2><button class="toggle" type="button" data-target="experience">Expand all</button></div>
+
+  <details class="item" id="edf">
+    <summary>
+      <div>
+        <p class="s-title">EDF Trading · Applied AI Engineer</p>
+        <p class="s-meta">Optimisation &amp; Trading division · Paris · 2026 – now</p>
+        <p class="s-line">An agentic analyst for energy traders: it finds the concept in 4,000+ pages of documentation, picks the right table among 698, computes, charts and cites every number. Architecture chosen through research on real usage.</p>
+        <div class="s-tags"><span class="tag">Google ADK</span><span class="tag">Gemini · LiteLLM</span><span class="tag">bge-m3</span><span class="tag">SQLite FTS5</span><span class="tag">hybrid retrieval</span><span class="tag">pandas · SQL</span><span class="tag">GitHub Actions</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <div class="grid2">
+        <div>
+          <h4>Context</h4>
+          <p>Analysts at the trading optimisation division needed answers from the data lake (market prices, production, balancing, time series at 10 s to daily) without writing queries or reading thousands of pages. At the start, 292 of the tables had no description at all.</p>
+          <h4>What I built</h4>
+          <ul>
+            <li>The full assistant, read-only by design: agent loop, typed tools, knowledge layer, retrieval, computation, charts, web interface behind the company SSO.</li>
+            <li>A two-level knowledge layer: 235 reviewed semantic cards (every column with its unit, grain, business rules, pitfalls, a ready-made join) over 2,232 raw documents.</li>
+            <li>A five-stage table resolver mixing lexical and dense signals, where meaning can confirm a table but never choose it alone.</li>
+            <li>A four-tier memory that keeps raw data out of the model context.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research behind it</h4>
+          <ul>
+            <li>Shipped a multi-agent version (orchestrator, four specialists, three planners) to analysts, traced every turn and classified every failure.</li>
+            <li>Compared five architectures and audited twelve design choices against the traces, then rebuilt it as one hybrid agent.</li>
+            <li>Benchmarked MiniLM, multilingual-e5 and bge-m3; built table-bench from real analyst questions; removed tuning rules that lost real cases.</li>
+            <li>Checked each decision against the literature: Kim et al. 2025 and Cemri et al. (NeurIPS 2025) on multi-agent failure, Anthropic and Cognition on sub-agents, Cormack et al. (RRF) and BGE-M3 on fusion, Metadata Reasoner, SANA and SEED on table search, Rumiantsau and Fokeev on per-dataset knowledge.</li>
+            <li>A 57-page research report where every figure carries its level of evidence.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Runtime architecture</h4>
+      <div class="fig" style="margin-top:0">
+        <div class="cap"><span>question → agent core → deterministic tools → data</span><span class="legend"><span><i style="border-color:#5B78F0;background:#EEF2FF"></i>LLM</span><span><i style="border-color:#3FA27A;background:#EEF8F3"></i>code</span><span><i style="border-color:#8576EC;background:#F4F1FF"></i>data</span></span></div>
+        <svg viewBox="0 0 1000 420" role="img" aria-label="An analyst question enters an agent core built on Google ADK: conversation state, a planner LLM emitting closed plans, a typed tool router and a provenance guard. The router calls deterministic tools for hybrid document search, table resolution, read-only data access, and compute, charts and reports. The answer carries a source for every number.">
+      <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+      <rect class="box" x="20" y="60" width="150" height="74" rx="8"/><text class="t" x="34" y="88">Analyst</text><text class="s" x="34" y="108">question in French</text><text class="s" x="34" y="123">keeps follow-ups</text>
+      <rect class="box out" x="20" y="300" width="150" height="80" rx="8"/><text class="out-t" x="34" y="328">Answer</text><text class="out-s" x="34" y="348">text, chart, report</text><text class="out-s" x="34" y="363">source per number</text>
+      <rect class="grp" x="210" y="20" width="330" height="380" rx="10"/><text class="g" x="226" y="42">agent core · Google ADK</text>
+      <rect class="box" x="230" y="58" width="290" height="62" rx="8"/><text class="t" x="246" y="84">Conversation state</text><text class="s" x="246" y="104">tables, results, charts, pending question</text>
+      <rect class="box llm" x="230" y="140" width="290" height="72" rx="8"/><text class="t" x="246" y="166">Planner LLM</text><text class="s" x="246" y="186">Gemini via internal gateway (LiteLLM)</text><text class="s" x="246" y="201">Pydantic-validated tool arguments</text>
+      <rect class="box code" x="230" y="232" width="290" height="62" rx="8"/><text class="t" x="246" y="258">Typed tool router</text><text class="s" x="246" y="278">10 tools, schemas, call budgets</text>
+      <rect class="box code" x="230" y="314" width="290" height="62" rx="8"/><text class="t" x="246" y="340">Provenance guard</text><text class="s" x="246" y="360">code writes numbers; unsourced removed</text>
+      <path class="e" d="M375,120V138" marker-end="url(#m1)"/><path class="e" d="M375,212V230" marker-end="url(#m1)"/><path class="e" d="M375,294V312" marker-end="url(#m1)"/>
+      <path class="e" d="M170,97C195,97 205,89 228,89" marker-end="url(#m1)"/>
+      <path class="e" d="M230,345C200,345 200,340 172,340" marker-end="url(#m1)"/>
+      <rect class="box code" x="590" y="36" width="200" height="72" rx="8"/><text class="t" x="606" y="62">Hybrid document search</text><text class="s" x="606" y="82">FTS5 + bge-m3 dense</text><text class="s" x="606" y="97">rank bonus, content cache</text>
+      <rect class="box code" x="590" y="126" width="200" height="72" rx="8"/><text class="t" x="606" y="152">Table resolver</text><text class="s" x="606" y="172">scored directory</text><text class="s" x="606" y="187">explicit decision rule</text>
+      <rect class="box code" x="590" y="216" width="200" height="72" rx="8"/><text class="t" x="606" y="242">Data reader</text><text class="s" x="606" y="262">read-only</text><text class="s" x="606" y="277">closed analysis language</text>
+      <rect class="box code" x="590" y="306" width="200" height="72" rx="8"/><text class="t" x="606" y="332">Compute, charts, reports</text><text class="s" x="606" y="352">chained in one call</text><text class="s" x="606" y="367">deterministic</text>
+      <path class="e" d="M520,263C555,263 555,72 588,72" marker-end="url(#m1)"/><path class="e" d="M520,263C555,263 555,162 588,162" marker-end="url(#m1)"/><path class="e" d="M520,263C555,263 555,252 588,252" marker-end="url(#m1)"/><path class="e" d="M520,263C555,263 555,342 588,342" marker-end="url(#m1)"/>
+      <path class="e d" d="M690,288V304" marker-end="url(#m1)"/>
+      <path class="e d" d="M590,360C560,360 555,352 522,352" marker-end="url(#m1)"/>
+      <rect class="box data" x="830" y="36" width="150" height="72" rx="8"/><text class="t" x="846" y="62">Documentation</text><text class="s" x="846" y="82">chunks + vectors</text><text class="s" x="846" y="97">internal wiki</text>
+      <rect class="box data" x="830" y="126" width="150" height="72" rx="8"/><text class="t" x="846" y="152">Business catalogue</text><text class="s" x="846" y="172">table cards</text><text class="s" x="846" y="187">glossary</text>
+      <rect class="box data" x="830" y="216" width="150" height="72" rx="8"/><text class="t" x="846" y="242">Data lake</text><text class="s" x="846" y="262">market time series</text><text class="s" x="846" y="277">read-only access</text>
+      <path class="e" d="M790,72H828" marker-end="url(#m1)"/><path class="e" d="M790,162H828" marker-end="url(#m1)"/><path class="e" d="M790,252H828" marker-end="url(#m1)"/>
+    </svg>
+      </div>
+
+      <h4>Knowledge layer and table resolution</h4>
+      <div class="fig" style="margin-top:0">
+        <div class="cap"><span>two-level knowledge, three indexes, five-stage resolver</span><span>score = IDF overlap + 150 / (60 + dense rank)</span></div>
+        <svg viewBox="0 0 1000 500" role="img" aria-label="Sources (1,966 wiki pages, 266 Confluence specifications, schemas of 698 tables) are compiled into two knowledge levels: 235 reviewed semantic cards and 2,232 raw documents. They feed three indexes: SQLite FTS5 over 5,041 sections, bge-m3 dense vectors over 2,516 chunks, and an inverted word-to-table index. The table resolver runs five stages: decompose the question into entity and measure, normalise domain abbreviations, score with IDF-weighted lexical overlap plus a reciprocal-rank bonus from the dense ranking, decide only with lexical evidence that meaning can confirm, then rerank on column fit and add sibling tables. It returns a card with a join pattern, or asks the analyst a question.">
+      <defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+      <text class="g" x="20" y="28">sources</text>
+      <rect class="box" x="20" y="44" width="170" height="64" rx="8"/><text class="t" x="34" y="70">Data wiki</text><text class="s" x="34" y="90">1,966 pages</text>
+      <rect class="box" x="20" y="124" width="170" height="64" rx="8"/><text class="t" x="34" y="150">Confluence specs</text><text class="s" x="34" y="170">266 pages</text>
+      <rect class="box" x="20" y="204" width="170" height="64" rx="8"/><text class="t" x="34" y="230">Physical schemas</text><text class="s" x="34" y="250">698 tables, 426 live</text>
+      <text class="g" x="230" y="28">two-level knowledge</text>
+      <rect class="box data" x="230" y="44" width="220" height="104" rx="8"/><text class="t" x="246" y="70">L1 · semantic cards</text><text class="s" x="246" y="90">235 reviewed, &lt; 4k chars</text><text class="s" x="246" y="105">every column with its unit</text><text class="s" x="246" y="120">grain, rules, pitfalls</text><text class="s" x="246" y="135">ready-made join pattern</text>
+      <rect class="box data" x="230" y="164" width="220" height="104" rx="8"/><text class="t" x="246" y="190">L2 · raw documentation</text><text class="s" x="246" y="210">2,232 files, lossless</text><text class="s" x="246" y="225">formulas, DDL, BI measures</text><text class="s" x="246" y="240">opened only to go deeper</text><text class="s" x="246" y="255">multi-linked to each card</text>
+      <path class="e" d="M190,76H228" marker-end="url(#m7)"/><path class="e" d="M190,156C210,156 210,100 228,100" marker-end="url(#m7)"/><path class="e" d="M190,236C210,236 210,216 228,216" marker-end="url(#m7)"/>
+      <text class="g" x="490" y="28">indexes</text>
+      <rect class="box code" x="490" y="44" width="190" height="64" rx="8"/><text class="t" x="506" y="70">Full-text FTS5</text><text class="s" x="506" y="90">5,041 sections, BM25</text>
+      <rect class="box llm" x="490" y="124" width="190" height="64" rx="8"/><text class="t" x="506" y="150">Dense bge-m3</text><text class="s" x="506" y="170">2,516 chunks · 1024-d</text>
+      <rect class="box code" x="490" y="204" width="190" height="64" rx="8"/><text class="t" x="506" y="230">Inverted index</text><text class="s" x="506" y="250">word → tables, ~1 ms</text>
+      <path class="e" d="M450,96C470,96 470,76 488,76" marker-end="url(#m7)"/><path class="e" d="M450,96C470,96 470,156 488,156" marker-end="url(#m7)"/><path class="e" d="M450,216C470,216 470,236 488,236" marker-end="url(#m7)"/>
+      <rect class="grp" x="720" y="14" width="270" height="420" rx="10"/><text class="g" x="736" y="36">table resolver · find_table</text>
+      <rect class="box code" x="736" y="48" width="238" height="58" rx="7"/><text class="t" x="750" y="70">0 · Decompose</text><text class="s" x="750" y="90">entity → filter, measure → search</text>
+      <rect class="box code" x="736" y="118" width="238" height="58" rx="7"/><text class="t" x="750" y="140">1 · Normalise</text><text class="s" x="750" y="160">domain abbreviations, ablated</text>
+      <rect class="box llm" x="736" y="188" width="238" height="58" rx="7"/><text class="t" x="750" y="210">2 · Score</text><text class="s" x="750" y="230">IDF overlap + 150 / (60 + rank)</text>
+      <rect class="box code" x="736" y="258" width="238" height="58" rx="7"/><text class="t" x="750" y="280">3 · Decide</text><text class="s" x="750" y="300">words decide, meaning confirms</text>
+      <rect class="box code" x="736" y="328" width="238" height="58" rx="7"/><text class="t" x="750" y="350">4 · Rerank</text><text class="s" x="750" y="370">column fit, sibling tables</text>
+      <path class="e" d="M855,106V116" marker-end="url(#m7)"/><path class="e" d="M855,176V186" marker-end="url(#m7)"/><path class="e" d="M855,246V256" marker-end="url(#m7)"/><path class="e" d="M855,316V326" marker-end="url(#m7)"/>
+      <path class="e" d="M680,236C700,236 700,217 734,217" marker-end="url(#m7)"/><path class="e" d="M680,156C705,156 705,210 734,210"/>
+      <rect class="box out" x="736" y="446" width="116" height="44" rx="7"/><text class="out-t" x="748" y="466">card + join</text><text class="out-s" x="748" y="481">decided</text>
+      <rect class="box" x="862" y="446" width="112" height="44" rx="7"/><text class="t" x="874" y="466">question</text><text class="s" x="874" y="481">ambiguous</text>
+      <path class="e" d="M820,386V444" marker-end="url(#m7)"/><path class="e d" d="M900,386V444" marker-end="url(#m7)"/>
+      <text class="s" x="20" y="320">Profiles are hierarchical: table → columns and sub-metrics → documented values,</text>
+      <text class="s" x="20" y="337">so trading jargon reaches the right table without a hand-written dictionary.</text>
+      <text class="s" x="20" y="371">100% of cards linked to Confluence, 99% to several pages and to the wiki DDL.</text>
+      <text class="s" x="20" y="388">Every setting is measured on table-bench, built from real analyst questions;</text>
+      <text class="s" x="20" y="405">two abbreviation rules were removed because each lost a real case.</text>
+    </svg>
+      </div>
+
+      <h4>Memory</h4>
+      <div class="fig" style="margin-top:0">
+        <div class="cap"><span>four tiers, built against context rot</span><span>the model never sees raw data volumes</span></div>
+        <svg viewBox="0 0 1000 150" role="img" aria-label="Four memory tiers: short-term context in the ADK window capped at 50 tool calls per message; episodic session memory of resolved tables, pending choices, resume and anti-loop signatures; out-of-context artifacts where results are stored as Parquet and the model only handles pointers and summary cards; long-term semantic memory with the master catalogue, the cards, the vectors and the full-text index.">
+      <defs><marker id="m8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+      <rect class="box llm" x="20" y="20" width="220" height="110" rx="8"/><text class="t" x="36" y="46">1 · Context</text><text class="s" x="36" y="68">ADK window</text><text class="s" x="36" y="84">≤ 50 tool calls / message</text><text class="s" x="36" y="100">temp state reset each turn</text>
+      <rect class="box" x="265" y="20" width="220" height="110" rx="8"/><text class="t" x="281" y="46">2 · Episodic</text><text class="s" x="281" y="68">resolved tables</text><text class="s" x="281" y="84">pending choices, “resume”</text><text class="s" x="281" y="100">anti-loop signatures</text>
+      <rect class="box code" x="510" y="20" width="220" height="110" rx="8"/><text class="t" x="526" y="46">3 · Out of context</text><text class="s" x="526" y="68">results as Parquet</text><text class="s" x="526" y="84">model sees pointers</text><text class="s" x="526" y="100">and summary cards only</text>
+      <rect class="box data" x="755" y="20" width="225" height="110" rx="8"/><text class="t" x="771" y="46">4 · Long-term semantic</text><text class="s" x="771" y="68">master catalogue</text><text class="s" x="771" y="84">235 cards, vectors</text><text class="s" x="771" y="100">full-text index</text>
+      <path class="e" d="M240,75H263" marker-end="url(#m8)"/><path class="e" d="M485,75H508" marker-end="url(#m8)"/><path class="e" d="M730,75H753" marker-end="url(#m8)"/>
+    </svg>
+      </div>
+
+      <h4>Architecture research: five options, one chosen</h4>
+      <div class="fig" style="margin-top:0">
+        <div class="cap"><span>October multi-agent vs November hybrid agent</span><span>model calls per numeric question</span></div>
+        <svg viewBox="0 0 1000 250" role="img" aria-label="Version 1, shipped in October: an orchestrator delegating to four specialist agents (documentation, data store, analysis, visualisation) and three planners, about 20 model calls per numeric question. Version 2, November: one hybrid agent calling deterministic tools, find table, then read, compute and chart chained in one call, then answer: 3 calls.">
+      <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+      <text class="g" x="20" y="22">v1 · orchestrator, 4 specialists, 3 planners · October</text>
+      <rect class="box llm" x="20" y="95" width="130" height="56" rx="8"/><text class="t" x="34" y="120">Orchestrator</text><text class="s" x="34" y="138">routes, re-plans</text>
+      <rect class="box llm" x="200" y="36" width="150" height="40" rx="7"/><text class="t" x="214" y="61">Documentation</text>
+      <rect class="box llm" x="200" y="86" width="150" height="40" rx="7"/><text class="t" x="214" y="111">Data store</text>
+      <rect class="box llm" x="200" y="136" width="150" height="40" rx="7"/><text class="t" x="214" y="161">Analysis</text>
+      <rect class="box llm" x="200" y="186" width="150" height="40" rx="7"/><text class="t" x="214" y="211">Visualisation</text>
+      <path class="e" d="M150,123C175,123 175,56 198,56" marker-end="url(#m2)"/><path class="e" d="M150,123C175,123 175,106 198,106" marker-end="url(#m2)"/><path class="e" d="M150,123C175,123 175,156 198,156" marker-end="url(#m2)"/><path class="e" d="M150,123C175,123 175,206 198,206" marker-end="url(#m2)"/>
+      <rect class="box code" x="395" y="95" width="80" height="56" rx="8"/><text class="t" x="414" y="128">tools</text>
+      <path class="e" d="M350,56C372,56 372,118 393,118" marker-end="url(#m2)"/><path class="e" d="M350,106C372,106 372,120 393,120"/><path class="e" d="M350,156C372,156 372,124 393,124"/><path class="e" d="M350,206C372,206 372,128 393,128"/>
+      <text class="big" x="395" y="190">≈ 20 calls</text>
+      <line class="axis" x1="525" y1="20" x2="525" y2="235" stroke-dasharray="3 5"/>
+      <text class="g" x="560" y="22">v2 · one agent, fine tools, chained reads · November</text>
+      <rect class="box llm" x="560" y="95" width="130" height="56" rx="8"/><text class="t" x="574" y="120">Agent</text><text class="s" x="574" y="138">plans, picks</text>
+      <rect class="box code" x="740" y="45" width="150" height="40" rx="7"/><text class="t" x="754" y="70">find table</text>
+      <rect class="box code" x="740" y="103" width="150" height="40" rx="7"/><text class="t" x="754" y="128">read, compute, chart</text>
+      <rect class="box out" x="740" y="161" width="150" height="40" rx="7"/><text class="out-t" x="754" y="186">answer</text>
+      <path class="e" d="M690,123C715,123 715,65 738,65" marker-end="url(#m2)"/>
+      <path class="e" d="M815,85V101" marker-end="url(#m2)"/><path class="e" d="M815,143V159" marker-end="url(#m2)"/>
+      <text class="big" x="912" y="128">3 calls</text>
+    </svg>
+      </div>
+      <table class="cmp" style="margin-top:14px">
+        <thead><tr><th>Architecture</th><th>Calls</th><th>Why it loses or wins</th></tr></thead>
+        <tbody>
+          <tr><td>Orchestrator, 4 specialists, 3 planners</td><td class="n">≈ 20</td><td>Dependent chain: each specialist rephrases, re-chooses a tool the host already has, and adds a way to fail.</td></tr>
+          <tr><td>Fixed workflow (classifier, then pipeline)</td><td class="n">2</td><td>Cannot chain documentation and data, resume a follow-up, or correct a step.</td></tr>
+          <tr><td>Plan everything, then execute</td><td class="n">2</td><td>Plans without knowing the real columns; nothing recovers a wrong step.</td></tr>
+          <tr><td>One agent, fine-grained tools</td><td class="n">5</td><td>Flexible and verifiable, but one round trip per step when the chain is known.</td></tr>
+          <tr class="win"><td>One agent, fine tools, chained reads</td><td class="n">3</td><td>The known chain runs in one call; fine tools remain to correct and explore. Chosen.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Results</h4>
+      <div class="kpis">
+        <div class="kpi"><strong>÷ 2</strong><span>model calls per turn after the rebuild</span></div>
+        <div class="kpi"><strong>÷ 1.7</strong><span>median time to answer an analyst</span></div>
+        <div class="kpi"><strong>20 → 3</strong><span>model calls for a numeric question</span></div>
+      </div>
+      <p class="note">Measured on real analyst conversations, October against November 2026. Relative figures only; the data is internal.</p>
+
+      <h4>Full stack</h4>
+      <table class="stack">
+        <tr><td>Models</td><td>Gemini through the internal LLM gateway (LiteLLM); bge-m3-custom-fr embeddings, 1024-d</td></tr>
+        <tr><td>Agent</td><td>Google ADK, Pydantic-validated tool arguments, 10 typed tools, three toolset modes (typed, code, hybrid)</td></tr>
+        <tr><td>Retrieval</td><td>SQLite FTS5 over 5,041 sections, dense index over 2,516 chunks, inverted word-to-table index, reciprocal-rank fusion, column-fit reranking</td></tr>
+        <tr><td>Knowledge</td><td>235 JSON semantic cards (Pydantic), master catalogue of 698 tables, multi-linked wiki and Confluence pages, MCP Confluence connector for enrichment</td></tr>
+        <tr><td>Computation</td><td>Closed pandas pipeline (26 operations), SELECT-only in-memory SQLite checked on the syntax tree, Python sandbox, Parquet result store, Plotly charts</td></tr>
+        <tr><td>Guardrails</td><td>Pre-LLM write-intent filter, numeric critic (0.5% tolerance, unsourced numbers masked), calendar audit incl. daylight-saving days, personal data masking</td></tr>
+        <tr><td>Production</td><td>Staging by default, production behind an explicit flag; web app behind the company SSO; GitHub Actions running lint and the offline test suite on every push and pull request; JSONL traces and a provenance card per answer</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="item" id="andera">
+    <summary>
+      <div>
+        <p class="s-title">Andera Partners · Data &amp; AI Engineer</p>
+        <p class="s-meta">Private equity · Paris · Sep 2025 – Aug 2026 · work-study</p>
+        <p class="s-line">Only engineer in a new Digital &amp; Data team: built the data platform from scratch (about 30 sources, 150+ dbt models, ~200 daily users), then wired AI agents into its gold layer.</p>
+        <div class="s-tags"><span class="tag">Airbyte</span><span class="tag">S3</span><span class="tag">PySpark</span><span class="tag">dbt</span><span class="tag">PostgreSQL</span><span class="tag">Airflow · MWAA</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Dust</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <div class="grid2">
+        <div>
+          <h4>Context</h4>
+          <p>A private equity firm with a new Chief Data Officer, data spread across CRMs, accounting, investor tools, a market deal database and ESG questionnaires, and no platform. I was the only engineer.</p>
+          <h4>What I built</h4>
+          <ul>
+            <li>The platform end to end: ingestion, raw storage, Spark processing, dbt layers from staging to gold, PostgreSQL serving, orchestration and CI/CD.</li>
+            <li>A deterministic ESG engine: about 50 dbt tables and 200+ business rules in code for 250 portfolio companies, around 600 documents per campaign, fully auditable.</li>
+            <li>The agentic layer: Dust agents on the gold tables, then native LangChain / LangGraph agents behind an MCP server exposing gold tables and dbt docs as tools. The agent plans, queries, analyses and proposes analyses.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Decisions I owned</h4>
+          <ul>
+            <li>Layering: what belongs in gold, what needs a mart, where technical modelling ends and business logic starts.</li>
+            <li>Airbyte over custom scripts, so one engineer could maintain thirty connectors.</li>
+            <li>Native agents next to Dust, to control prompts, tools and data access on highly sensitive deal data.</li>
+            <li>Indexing and structure of the gold layer for fast, stable queries by reports and agents.</li>
+            <li>AWS permissions, Lambda automations, and keeping daily and live flows stable.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Architecture</h4>
+      <div class="fig" style="margin-top:0">
+        <div class="cap"><span>sources → ingest → dbt → gold → reporting, ESG, agents</span><span class="legend"><span><i style="border-color:#5B78F0;background:#EEF2FF"></i>agents</span><span><i style="border-color:#3FA27A;background:#EEF8F3"></i>transform</span><span><i style="border-color:#8576EC;background:#F4F1FF"></i>storage</span><span><i style="border-color:#D99A3A;background:#FFF6E8"></i>rules</span></span></div>
+        <svg viewBox="0 0 1000 560" role="img" aria-label="About thirty sources are ingested by ELT connectors into object storage and Spark jobs, transformed by more than 150 dbt models from staging to intermediate to gold, and served from an indexed PostgreSQL gold layer. Consumers: BI for about 200 daily users, a deterministic ESG rules engine, and an agentic layer where an MCP server exposes gold tables and dbt documentation as tools to a LangGraph agent and to Dust agents. Operations: Airflow on MWAA, Docker, CI/CD with dbt build and tests, IAM and secrets, Lambda automations.">
+      <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+      <text class="g" x="20" y="28">~30 sources</text>
+      <rect class="box" x="20" y="42" width="150" height="40" rx="7"/><text class="t" x="34" y="67">CRMs ×3</text>
+      <rect class="box" x="20" y="92" width="150" height="40" rx="7"/><text class="t" x="34" y="117">Accounting</text>
+      <rect class="box" x="20" y="142" width="150" height="40" rx="7"/><text class="t" x="34" y="167">Investor platform</text>
+      <rect class="box" x="20" y="192" width="150" height="40" rx="7"/><text class="t" x="34" y="217">Market deal DB</text>
+      <rect class="box" x="20" y="242" width="150" height="40" rx="7"/><text class="t" x="34" y="267">ESG data</text>
+      <rect class="box" x="20" y="292" width="150" height="40" rx="7"/><text class="t" x="34" y="317">Internal DBs</text>
+      <path class="e" d="M170,62C190,62 190,130 208,130"/><path class="e" d="M170,112C190,112 190,130 208,130"/><path class="e" d="M170,162C190,162 190,132 208,132"/><path class="e" d="M170,212C190,212 190,134 208,134"/><path class="e" d="M170,262C190,262 190,136 208,136"/><path class="e" d="M170,312C190,312 190,138 208,138" marker-end="url(#m3)"/>
+      <text class="g" x="210" y="28">ingest</text>
+      <rect class="box" x="210" y="100" width="140" height="66" rx="8"/><text class="t" x="224" y="126">ELT connectors</text><text class="s" x="224" y="146">Airbyte</text>
+      <rect class="box data" x="210" y="186" width="140" height="60" rx="8"/><text class="t" x="224" y="212">Object storage</text><text class="s" x="224" y="231">S3 raw zone</text>
+      <rect class="box code" x="210" y="266" width="140" height="60" rx="8"/><text class="t" x="224" y="292">Spark jobs</text><text class="s" x="224" y="311">PySpark, history</text>
+      <path class="e" d="M280,166V184" marker-end="url(#m3)"/><path class="e" d="M280,246V264" marker-end="url(#m3)"/>
+      <rect class="grp" x="380" y="40" width="200" height="300" rx="10"/><text class="g" x="394" y="60">dbt · 150+ models</text>
+      <rect class="box code" x="395" y="72" width="170" height="54" rx="7"/><text class="t" x="409" y="95">Staging</text><text class="s" x="409" y="113">typed, deduplicated</text>
+      <rect class="box code" x="395" y="142" width="170" height="54" rx="7"/><text class="t" x="409" y="165">Intermediate</text><text class="s" x="409" y="183">business logic in code</text>
+      <rect class="box code" x="395" y="212" width="170" height="54" rx="7"/><text class="t" x="409" y="235">Gold &amp; marts</text><text class="s" x="409" y="253">contracts, tested</text>
+      <text class="s" x="409" y="300">tests · docs · lineage</text><text class="s" x="409" y="318">built and tested in CI</text>
+      <path class="e" d="M480,126V140" marker-end="url(#m3)"/><path class="e" d="M480,196V210" marker-end="url(#m3)"/>
+      <path class="e" d="M350,216C370,216 370,99 393,99" marker-end="url(#m3)"/><path class="e" d="M350,296C372,296 372,104 393,104"/>
+      <rect class="box data" x="615" y="190" width="150" height="80" rx="8"/><text class="t" x="629" y="216">PostgreSQL gold</text><text class="s" x="629" y="236">indexed views</text><text class="s" x="629" y="251">read-only roles</text>
+      <path class="e" d="M565,239C590,239 590,230 613,230" marker-end="url(#m3)"/>
+      <text class="g" x="800" y="28">consumers</text>
+      <rect class="box" x="800" y="40" width="180" height="58" rx="8"/><text class="t" x="814" y="64">BI &amp; reporting</text><text class="s" x="814" y="83">~200 daily users</text>
+      <rect class="box esg" x="800" y="112" width="180" height="58" rx="8"/><text class="t" x="814" y="136">ESG rules engine</text><text class="s" x="814" y="155">200+ rules, 250 portcos</text>
+      <rect class="grp" x="790" y="190" width="200" height="236" rx="10"/><text class="g" x="804" y="210">agentic layer</text>
+      <rect class="box code" x="805" y="222" width="170" height="58" rx="7"/><text class="t" x="819" y="246">MCP server</text><text class="s" x="819" y="265">gold + docs as tools</text>
+      <rect class="box llm" x="805" y="296" width="170" height="70" rx="7"/><text class="t" x="819" y="320">LangGraph agent</text><text class="s" x="819" y="339">plan, query, analyse,</text><text class="s" x="819" y="354">propose</text>
+      <rect class="box llm" x="805" y="378" width="170" height="40" rx="7"/><text class="t" x="819" y="403">Dust agents</text>
+      <path class="e" d="M765,215C785,215 785,69 798,69" marker-end="url(#m3)"/><path class="e" d="M765,220C785,220 785,141 798,141" marker-end="url(#m3)"/><path class="e" d="M765,240H803" marker-end="url(#m3)"/>
+      <path class="e" d="M895,280V294" marker-end="url(#m3)"/><path class="e" d="M880,294V282" marker-end="url(#m3)"/>
+      <path class="e d" d="M805,398C700,398 690,300 690,272" marker-end="url(#m3)"/>
+      <text class="s" x="600" y="330">agents read gold</text><text class="s" x="600" y="345">through scoped tools</text>
+      <rect class="grp" x="20" y="452" width="960" height="88" rx="10"/><text class="g" x="36" y="474">platform operations</text>
+      <rect class="box" x="36" y="486" width="150" height="38" rx="6"/><text class="t" x="50" y="510">Airflow on MWAA</text>
+      <rect class="box" x="196" y="486" width="110" height="38" rx="6"/><text class="t" x="210" y="510">Docker</text>
+      <rect class="box" x="316" y="486" width="190" height="38" rx="6"/><text class="t" x="330" y="510">CI/CD, dbt build + test</text>
+      <rect class="box" x="516" y="486" width="140" height="38" rx="6"/><text class="t" x="530" y="510">IAM, secrets</text>
+      <rect class="box" x="666" y="486" width="160" height="38" rx="6"/><text class="t" x="680" y="510">Lambda automations</text>
+      <rect class="box" x="836" y="486" width="130" height="38" rx="6"/><text class="t" x="850" y="510">daily + live runs</text>
+    </svg>
+      </div>
+      <h4>Results</h4>
+      <div class="kpis">
+        <div class="kpi"><strong>~30</strong><span>sources unified into one governed gold layer</span></div>
+        <div class="kpi"><strong>150+</strong><span>dbt models, tested and documented</span></div>
+        <div class="kpi"><strong>~200</strong><span>people using the platform every day</span></div>
+      </div>
+      <h4>Full stack</h4>
+      <table class="stack">
+        <tr><td>Ingestion</td><td>Airbyte connectors (CRMs, accounting, investor platform, market deal database, ESG, internal databases), daily and continuous</td></tr>
+        <tr><td>Storage</td><td>S3 raw zone on AWS; PostgreSQL gold layer with indexed views and read-only roles</td></tr>
+        <tr><td>Processing</td><td>PySpark for heavy loads and history; dbt staging, intermediate and gold models with tests, docs and lineage</td></tr>
+        <tr><td>Orchestration</td><td>Airflow on Amazon MWAA, Docker images</td></tr>
+        <tr><td>AI</td><td>Dust agents; LangChain and LangGraph agents; MCP server over gold tables and dbt documentation</td></tr>
+        <tr><td>Production</td><td>GitHub CI/CD running dbt build and tests; AWS IAM and secrets; Lambda automations</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="item" id="clutcher">
+    <summary>
+      <div>
+        <p class="s-title">Data Clutcher · Data Science Consultant</p>
+        <p class="s-meta">Consulting · Apr – Aug 2025 · internship</p>
+        <p class="s-line">Client-facing data science across several clients: campaign forecasting for esports channels on each client's data, and a logo-detection tool for images.</p>
+        <div class="s-tags"><span class="tag">forecasting</span><span class="tag">statistics</span><span class="tag">machine learning</span><span class="tag">computer vision</span><span class="tag">client delivery</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <div class="grid2">
+        <div>
+          <h4>Campaign forecasting for esports channels</h4>
+          <ul>
+            <li>Forecast the performance of marketing campaigns on esports channels, for several clients, from each client's historical data.</li>
+            <li>Statistical baselines and machine learning models, chosen per client depending on data volume and history.</li>
+            <li>Presented forecasts and their uncertainty to client teams and turned them into campaign-planning decisions.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Logo detection in images</h4>
+          <ul>
+            <li>A tool that detects brand logos in images, to measure sponsor visibility in esports content.</li>
+            <li>Full loop: labelled data, detection model, evaluation on held-out images, a tool the team could run on new content.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="sec" id="research" aria-labelledby="res-h">
+  <div class="sec-h"><h2 id="res-h">Research</h2><button class="toggle" type="button" data-target="research">Expand all</button></div>
+
+  <details class="item" id="thesis">
+    <summary>
+      <div>
+        <p class="s-title">What does reinforcement learning really teach a search agent? <span class="badge">arXiv submission · endorsed</span></p>
+        <p class="s-meta">MSc research · Université Paris Dauphine-PSL · 2026</p>
+        <p class="s-line">Search-R1 agents against fixed RAG, ReAct and IRCoT harnesses, then each RL checkpoint against its own base model with paired pass@k, to tell whether RL widens what an agent can solve or only makes it more reliable.</p>
+        <div class="s-tags"><span class="tag">Search-R1</span><span class="tag">Qwen2.5-3B</span><span class="tag">vLLM</span><span class="tag">TRL · GRPO</span><span class="tag">BM25 · E5 · FAISS</span><span class="tag">pass@k</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <p>Preprint being submitted to arXiv, endorsed by my thesis supervisor. Part 2 is still running.</p>
+      <h4>Result 1 · exact match (%), six systems on the same corpus and questions</h4>
+      <div class="fig" style="margin-top:0">
+        <div class="cap"><span>100 questions per dataset · 1,200 trajectories</span><span class="legend"><span><i style="border-color:#CDD4E1;background:#CDD4E1"></i>NQ</span><span><i style="border-color:#8E9AB5;background:#8E9AB5"></i>TriviaQA</span><span><i style="border-color:#3557E8;background:#3557E8"></i>RL-trained</span></span></div>
+        <svg viewBox="0 0 1000 250" role="img" aria-label="Exact match in percent, NQ then TriviaQA. Direct answer 15 and 29. Classic RAG 10 and 40. ReAct 10 and 31. IRCoT 9 and 36. Search-R1 PPO 23 and 47. Search-R1 GRPO 22 and 53.">
+      <line class="axis" x1="60" y1="200" x2="980" y2="200"/>
+      <line class="axis" x1="60" y1="147" x2="980" y2="147" stroke-dasharray="2 6"/><line class="axis" x1="60" y1="93" x2="980" y2="93" stroke-dasharray="2 6"/><line class="axis" x1="60" y1="40" x2="980" y2="40" stroke-dasharray="2 6"/>
+      <text class="s" x="34" y="204">0</text><text class="s" x="28" y="151">20</text><text class="s" x="28" y="97">40</text><text class="s" x="28" y="44">60</text>
+      <rect class="b1" x="95" y="160" width="40" height="40"/><rect class="b2" x="140" y="122.7" width="40" height="77.3"/><text class="s" x="107" y="154">15</text><text class="s" x="152" y="117">29</text><text class="t" x="95" y="222">Direct</text><text class="s" x="95" y="238">no search</text>
+      <rect class="b1" x="245" y="173.3" width="40" height="26.7"/><rect class="b2" x="290" y="93.3" width="40" height="106.7"/><text class="s" x="257" y="167">10</text><text class="s" x="302" y="87">40</text><text class="t" x="245" y="222">RAG</text><text class="s" x="245" y="238">1 retrieval</text>
+      <rect class="b1" x="395" y="173.3" width="40" height="26.7"/><rect class="b2" x="440" y="117.3" width="40" height="82.7"/><text class="s" x="407" y="167">10</text><text class="s" x="452" y="111">31</text><text class="t" x="395" y="222">ReAct</text><text class="s" x="395" y="238">prompted agent</text>
+      <rect class="b1" x="545" y="176" width="40" height="24"/><rect class="b2" x="590" y="104" width="40" height="96"/><text class="s" x="561" y="170">9</text><text class="s" x="602" y="98">36</text><text class="t" x="545" y="222">IRCoT</text><text class="s" x="545" y="238">interleaved CoT</text>
+      <rect class="b1 rl" x="695" y="138.7" width="40" height="61.3"/><rect class="b2 rl" x="740" y="74.7" width="40" height="125.3"/><text class="s" x="707" y="132">23</text><text class="s" x="752" y="68">47</text><text class="t" x="695" y="222">Search-R1</text><text class="s" x="695" y="238">PPO</text>
+      <rect class="b1 rl" x="845" y="141.3" width="40" height="58.7"/><rect class="b2 rl" x="890" y="58.7" width="40" height="141.3"/><text class="s" x="857" y="135">22</text><text class="s" x="902" y="52">53</text><text class="t" x="845" y="222">Search-R1</text><text class="s" x="845" y="238">GRPO</text>
+    </svg>
+      </div>
+      <p class="note">The RL-trained agents win, and the gap comes from how they use retrieved evidence, not from better queries: fixed harnesses lose 18 to 24 of the 44 questions the model already knew once retrieval is added, RL agents lose 6 to 10.</p>
+      <h4>Part 2 · paired protocol, plan frozen before any run</h4>
+      <div class="fig" style="margin-top:0"><svg viewBox="0 0 1000 280" role="img" aria-label="A HotpotQA question goes to two policies from the same starting point: the base model and its RL checkpoint. Each alternates think, search and information steps against a closed BM25 environment over ten paragraphs. 32 samples per question feed paired pass@k curves with bootstrap bands and exact McNemar tests.">
+      <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+      <rect class="box" x="20" y="105" width="150" height="70" rx="8"/><text class="t" x="34" y="132">HotpotQA question</text><text class="s" x="34" y="152">bridge or</text><text class="s" x="34" y="166">comparison</text>
+      <rect class="grp" x="210" y="24" width="320" height="232" rx="10"/><text class="g" x="226" y="46">same starting point, paired</text>
+      <rect class="box" x="230" y="62" width="280" height="64" rx="8"/><text class="t" x="246" y="88">Base model</text><text class="s" x="246" y="108">Qwen2.5-3B-Instruct</text>
+      <rect class="box llm" x="230" y="146" width="280" height="64" rx="8"/><text class="t" x="246" y="172">RL checkpoint</text><text class="s" x="246" y="192">Search-R1, PPO and GRPO</text>
+      <text class="s" x="246" y="238">think → search → information → answer</text>
+      <path class="e" d="M170,140C190,140 190,94 228,94" marker-end="url(#m4)"/><path class="e" d="M170,140C190,140 190,178 228,178" marker-end="url(#m4)"/>
+      <rect class="box data" x="580" y="40" width="190" height="80" rx="8"/><text class="t" x="596" y="66">Closed retrieval env</text><text class="s" x="596" y="86">BM25 over 10 paragraphs</text><text class="s" x="596" y="101">top-3 per search</text>
+      <path class="e" d="M530,74H578" marker-end="url(#m4)"/><path class="e d" d="M578,104H532" marker-end="url(#m4)"/>
+      <rect class="box code" x="580" y="160" width="190" height="70" rx="8"/><text class="t" x="596" y="186">32 samples / question</text><text class="s" x="596" y="206">T = 0.7, up to 4 searches</text>
+      <path class="e" d="M530,195H578" marker-end="url(#m4)"/>
+      <rect class="box out" x="810" y="110" width="170" height="100" rx="8"/><text class="out-t" x="826" y="138">Paired pass@k</text><text class="out-s" x="826" y="158">D(k) curves</text><text class="out-s" x="826" y="174">bootstrap bands</text><text class="out-s" x="826" y="190">exact McNemar</text>
+      <path class="e" d="M770,195C790,195 790,160 808,160" marker-end="url(#m4)"/>
+    </svg></div>
+      <h4>Full stack</h4>
+      <table class="stack">
+        <tr><td>Models</td><td>Qwen2.5-3B base and Instruct; Search-R1 v0.3 checkpoints (PPO, GRPO)</td></tr>
+        <tr><td>Inference</td><td>vLLM batch generation, 32 samples per question, resumable JSONL runs</td></tr>
+        <tr><td>Retrieval</td><td>BM25 (bm25s) and E5 + FAISS over wiki-18 subsets; closed per-question BM25 for part 2</td></tr>
+        <tr><td>Training</td><td>TRL GRPO mini-training (exploratory)</td></tr>
+        <tr><td>Statistics</td><td>Unbiased pass@k, D(k) curves, multiplier bootstrap with simultaneous bands, exact McNemar, power analysis</td></tr>
+        <tr><td>Compute</td><td>Free Kaggle T4 GPUs, kernels pushed and monitored from the CLI; pinned seeds and versions</td></tr>
+      </table>
+      <p class="note"><a href="https://github.com/vqlentinn/memoire-rl-search">Code and protocol on GitHub</a></p>
+    </div>
+  </details>
+
+  <details class="item">
+    <summary>
+      <div>
+        <p class="s-title">Retrieval for French RAG on energy reports</p>
+        <p class="s-meta">Research note · 2026</p>
+        <p class="s-line">Fifteen lexical, dense and hybrid retrievers on 2,225 pages and 308 queries in six languages. Hybrid reaches nDCG@10 0.610 at 33 ms, against 0.622 at 5.6 s with a reranker.</p>
+        <div class="s-tags"><span class="tag">BM25</span><span class="tag">BGE-M3</span><span class="tag">Solon</span><span class="tag">CSLS</span><span class="tag">bootstrap tests</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <div class="fig" style="margin-top:8px"><svg viewBox="0 0 1000 200" role="img" aria-label="A query in one of six languages, optionally rewritten by a local LLM, goes to a lexical BM25 retriever and a dense encoder. A weighted fusion tuned per language combines them, an optional reranker reorders, and the top ten pages are returned. Hybrid reaches nDCG@10 0.610 at 33 milliseconds; with the reranker 0.622 at 5.6 seconds.">
+        <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+        <rect class="box" x="20" y="70" width="130" height="60" rx="8"/><text class="t" x="34" y="96">Query</text><text class="s" x="34" y="115">6 languages</text>
+        <rect class="box llm" x="190" y="10" width="170" height="44" rx="7"/><text class="t" x="204" y="30">LLM rewrite</text><text class="s" x="204" y="46">optional, local</text>
+        <rect class="box code" x="190" y="74" width="170" height="44" rx="7"/><text class="t" x="204" y="94">BM25</text><text class="s" x="204" y="110">lemmatised</text>
+        <rect class="box data" x="190" y="138" width="170" height="44" rx="7"/><text class="t" x="204" y="158">Dense encoder</text><text class="s" x="204" y="174">Solon, BGE-M3, e5</text>
+        <path class="e d" d="M150,90C170,90 170,32 188,32" marker-end="url(#m6)"/><path class="e" d="M150,100H188" marker-end="url(#m6)"/><path class="e" d="M150,110C170,110 170,160 188,160" marker-end="url(#m6)"/>
+        <rect class="box code" x="420" y="70" width="190" height="60" rx="8"/><text class="t" x="436" y="96">Weighted fusion</text><text class="s" x="436" y="115">weight tuned per language</text>
+        <path class="e" d="M360,96H418" marker-end="url(#m6)"/><path class="e" d="M360,160C390,160 390,104 418,104"/>
+        <rect class="box llm" x="650" y="70" width="150" height="60" rx="8"/><text class="t" x="666" y="96">Reranker</text><text class="s" x="666" y="115">optional</text>
+        <rect class="box out" x="840" y="70" width="140" height="60" rx="8"/><text class="out-t" x="856" y="96">Top-10 pages</text><text class="out-s" x="856" y="115">nDCG@10</text>
+        <path class="e d" d="M610,100H648" marker-end="url(#m6)"/><path class="e" d="M800,100H838" marker-end="url(#m6)"/><path class="e" d="M610,118C700,160 760,160 838,118" marker-end="url(#m6)"/>
+        <text class="s" x="610" y="186">hybrid 0.610 @ 33 ms · with reranker 0.622 @ 5.6 s</text>
+      </svg></div>
+      <h4>Findings</h4>
+      <ul>
+        <li>Dense retrieval wins where vocabulary differs between query and page; lemmatised BM25 stays strong elsewhere.</li>
+        <li>One encoder collapses cross-lingually because of hubness (ρ = −0.93); CSLS recovers up to 9 points.</li>
+        <li>Per-language fusion weights recover up to 14 points at no cost.</li>
+        <li>Leak-free dev/test splits, bootstrap intervals, corrected paired tests, robustness over 20 splits.</li>
+      </ul>
+      <p class="note"><a href="https://github.com/vqlentinn/rag-retrieval-energie-fr">Repository and notebook</a></p>
+    </div>
+  </details>
+
+  <details class="item">
+    <summary>
+      <div>
+        <p class="s-title">Do LLMs recognise their own outputs?</p>
+        <p class="s-meta">Empirical study · targeting arXiv</p>
+        <p class="s-line">Self-attribution across 13 open models from 7 families. First results on Gemma sit near chance, even at 27B.</p>
+        <div class="s-tags"><span class="tag">NVIDIA NIM</span><span class="tag">13 models</span><span class="tag">LLM evaluation</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <ul>
+        <li>Three-step pipeline: generate answers to 50 prompts across 5 categories, ask each model which of two answers is its own, analyse accuracy against a 50% baseline.</li>
+        <li>Gemma-3 4B 48.4%, 12B 49.9%, 27B 52.1%: no reliable self-recognition.</li>
+      </ul>
+      <p class="note"><a href="https://github.com/vqlentinn/llm-self-recognition">Repository</a></p>
+    </div>
+  </details>
+
+  <details class="item">
+    <summary>
+      <div>
+        <p class="s-title">Compar:IA hackathon · auditing an LLM arena</p>
+        <p class="s-meta">Hackathon · Paris-Dauphine · June 2026</p>
+        <p class="s-line">Goodhart effects in the French public LLM arena: no stylistic convergence on a fixed cohort, but a measurable vulnerability to formatting and length.</p>
+        <div class="s-tags"><span class="tag">Bradley-Terry</span><span class="tag">LLM-as-judge</span><span class="tag">counterfactuals</span><span class="tag">Hugging Face datasets</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <ul>
+        <li>Monthly diversity on a densified fixed cohort to separate real convergence from composition effects.</li>
+        <li>Style-controlled Bradley-Terry rankings, counterfactual rewrites judged by LLMs, logit and AUC on style versus quality.</li>
+        <li>Delivered as a 5-page note and a pitch, in a team of two.</li>
+      </ul>
+      <p class="note"><a href="https://github.com/vqlentinn/hackathon-comparia">Repository</a></p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="sec" id="projects" aria-labelledby="proj-h">
+  <div class="sec-h"><h2 id="proj-h">Projects</h2><button class="toggle" type="button" data-target="projects">Expand all</button></div>
+
+  <details class="item">
+    <summary>
+      <div>
+        <p class="s-title">SecOps AI Copilot</p>
+        <p class="s-meta">Agentic RAG · runs on Mistral</p>
+        <p class="s-line">A self-correcting LangGraph agent that triages security scanner findings and drafts fixes and tickets, with a golden-dataset evaluation including prompt-injection cases.</p>
+        <div class="s-tags"><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">Qdrant</span><span class="tag">bge-m3</span><span class="tag">Ollama · Mistral</span><span class="tag">GitHub Actions</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <div class="fig" style="margin-top:8px"><svg viewBox="0 0 1000 230" role="img" aria-label="A LangGraph pipeline: ingest scanner output, classify, retrieve CVE and OWASP context from Qdrant, rerank, analyse with an LLM, self-critique with a loop back to analysis, remediate with a fix and a ticket, validate against a schema.">
+        <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+        <rect class="box" x="20" y="80" width="105" height="64" rx="8"/><text class="t" x="34" y="106">Ingest</text><text class="s" x="34" y="125">scanner JSON</text>
+        <rect class="box code" x="140" y="80" width="105" height="64" rx="8"/><text class="t" x="154" y="106">Classify</text><text class="s" x="154" y="125">type, risk</text>
+        <rect class="box code" x="260" y="80" width="105" height="64" rx="8"/><text class="t" x="274" y="106">Retrieve</text><text class="s" x="274" y="125">CVE, OWASP</text>
+        <rect class="box code" x="380" y="80" width="105" height="64" rx="8"/><text class="t" x="394" y="106">Rerank</text><text class="s" x="394" y="125">bge reranker</text>
+        <rect class="box llm" x="500" y="80" width="105" height="64" rx="8"/><text class="t" x="514" y="106">Analyse</text><text class="s" x="514" y="125">LLM verdict</text>
+        <rect class="box llm" x="620" y="80" width="105" height="64" rx="8"/><text class="t" x="634" y="106">Self-critic</text><text class="s" x="634" y="125">LLM check</text>
+        <rect class="box llm" x="740" y="80" width="105" height="64" rx="8"/><text class="t" x="754" y="106">Remediate</text><text class="s" x="754" y="125">fix + ticket</text>
+        <rect class="box out" x="860" y="80" width="120" height="64" rx="8"/><text class="out-t" x="874" y="106">Validate</text><text class="out-s" x="874" y="125">schema, guard</text>
+        <path class="e" d="M125,112H138" marker-end="url(#m5)"/><path class="e" d="M245,112H258" marker-end="url(#m5)"/><path class="e" d="M365,112H378" marker-end="url(#m5)"/><path class="e" d="M485,112H498" marker-end="url(#m5)"/><path class="e" d="M605,112H618" marker-end="url(#m5)"/><path class="e" d="M725,112H738" marker-end="url(#m5)"/><path class="e" d="M845,112H858" marker-end="url(#m5)"/>
+        <path class="e" d="M672,80C672,40 552,40 552,78" marker-end="url(#m5)"/><text class="s" x="566" y="34">rejected → re-analyse</text>
+        <rect class="box data" x="250" y="172" width="125" height="44" rx="7"/><text class="t" x="264" y="192">Qdrant</text><text class="s" x="264" y="208">bge-m3 vectors</text>
+        <path class="e d" d="M312,170V146" marker-end="url(#m5)"/>
+        <text class="s" x="500" y="190">CI · deploy · eval on golden set · Semgrep · Prometheus · Langfuse</text>
+      </svg></div>
+      <h4>Full stack</h4>
+      <table class="stack">
+        <tr><td>Agent</td><td>LangGraph graph: classify, retrieve, rerank, analyse, self-critique, remediate, validate</td></tr>
+        <tr><td>Models</td><td>LiteLLM routing to Mistral via Ollama (local) or hosted models; mock mode for tests</td></tr>
+        <tr><td>Retrieval</td><td>Qdrant with bge-m3 embeddings over CVE, OWASP and internal policies; optional bge reranker</td></tr>
+        <tr><td>Service</td><td>FastAPI (ingest, triage, health, readiness), web dashboard, SQLite persistence, API key</td></tr>
+        <tr><td>Evaluation</td><td>Golden dataset of 36 cases with adversarial prompts; triage, faithfulness, citation and blocking metrics</td></tr>
+        <tr><td>Production</td><td>Docker and Docker Compose; GitHub Actions for tests, deployment, evaluation and Semgrep; Prometheus metrics and Langfuse traces</td></tr>
+      </table>
+      <p class="note"><a href="https://github.com/vqlentinn/secops-ai-copilot">Repository</a></p>
+    </div>
+  </details>
+
+  <details class="item">
+    <summary>
+      <div>
+        <p class="s-title">Small-model tool router</p>
+        <p class="s-meta">Tool calling · QLoRA</p>
+        <p class="s-line">A deterministic sandbox for tool selection with unseen-tool transfer tasks and a stagnation metric. A QLoRA run of Qwen3-1.7B failed to transfer where a keyword baseline succeeded: the benchmark needs harder tasks.</p>
+        <div class="s-tags"><span class="tag">Qwen3-1.7B</span><span class="tag">QLoRA</span><span class="tag">evaluation design</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <ul>
+        <li>Seven tools over a fixed world of customers, orders and refund policies; 16 training tasks and 8 transfer tasks with three tools never seen in training.</li>
+        <li>Exact match, stagnation (repeated or re-failed calls) and tool errors as metrics; blind predictions scored against separate gold files.</li>
+      </ul>
+      <p class="note"><a href="https://github.com/vqlentinn/slm-tool-router">Repository</a></p>
+    </div>
+  </details>
+
+  <details class="item">
+    <summary>
+      <div>
+        <p class="s-title">Cross-sectional equity research</p>
+        <p class="s-meta">Quant research · in progress</p>
+        <p class="s-line">A point-in-time research pipeline on S&amp;P 500 constituents from 2010 to 2025, built on free data only, with look-ahead tests and pre-registered signal tests.</p>
+        <div class="s-tags"><span class="tag">SEC XBRL</span><span class="tag">Fama-French</span><span class="tag">deflated Sharpe</span></div>
+      </div>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <ul>
+        <li>2.7M daily rows and 1.2M accounting facts with every reported version kept, available from the trading day after filing.</li>
+        <li>Look-ahead tests: zero differences on 10,444 rows after truncation; 0.991 correlation with the Fama-French market factor.</li>
+        <li>Signal tests with pre-registered expectations, an append-only trial registry and deflated Sharpe ratios.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p><a href="mailto:valentinn.prx@gmail.com">valentinn.prx@gmail.com</a> · <a href="https://github.com/vqlentinn">github.com/vqlentinn</a></p>
+    </div>
+    <p class="mono">Python · PyTorch · LangGraph · LangChain · Google ADK · LiteLLM · MCP · Qdrant · FAISS · vLLM · TRL · FastAPI · Docker · GitHub Actions · dbt · PySpark · Airflow · AWS</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.toggle').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var items=document.querySelectorAll('#'+btn.dataset.target+' details.item');
+    var open=Array.prototype.some.call(items,function(d){return !d.open;});
+    items.forEach(function(d){d.open=open;});
+    btn.textContent=open?'Collapse all':'Expand all';
+  });
+});
+if(location.hash){var d=document.querySelector(location.hash);if(d&&d.tagName==='DETAILS')d.open=true;}
+</script>
+</body>
+</html>
