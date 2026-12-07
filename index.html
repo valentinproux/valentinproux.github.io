@@ -172,7 +172,7 @@ footer p{margin:0;color:var(--sub)}
     <div><span class="n">2</span><h3>Knowledge layer</h3><p>Semantic cards, catalogues, documentation linked to tables.</p><span class="w">EDF</span></div>
     <div><span class="n">3</span><h3>Retrieval</h3><p>Full-text, dense and hybrid search, rank fusion, reranking.</p><span class="w">EDF · RAG study · SecOps</span></div>
     <div><span class="n">4</span><h3>Models &amp; agents</h3><p>Tool use, memory, single vs multi-agent, MCP, RL-trained agents.</p><span class="w">EDF · Andera · thesis</span></div>
-    <div><span class="n">5</span><h3>Evaluation</h3><p>Benches from real usage, golden sets, paired statistics.</p><span class="w">EDF · thesis · Compar:IA</span></div>
+    <div><span class="n">5</span><h3>Evaluation</h3><p>Benches from real usage, golden sets, paired statistics.</p><span class="w">EDF · thesis · quant research</span></div>
     <div><span class="n">6</span><h3>Production</h3><p>Environments, CI, guardrails, traces, orchestration.</p><span class="w">EDF · Andera · SecOps</span></div>
   </div>
   <p class="chain-cap">Click any experience or project below to open its architecture, full stack and results.</p>
@@ -545,6 +545,62 @@ footer p{margin:0;color:var(--sub)}
     </div>
   </details>
 
+  <details class="item" id="quant">
+    <summary>
+      <div>
+        <p class="s-title">What survives? Cross-sectional returns, volatility and portfolios</p>
+        <p class="s-meta">Independent quant research · S&amp;P 500, 2010–2025 · completed</p>
+        <p class="s-line">A point-in-time research pipeline on free data only, with every experiment pre-registered and all 89 strategy trials counted. Almost no return signal survives; machine learning helps on volatility, but a better forecast is not a better risk model.</p>
+        <div class="s-tags"><span class="tag">SEC EDGAR</span><span class="tag">LightGBM</span><span class="tag">PyTorch · LSTM</span><span class="tag">attention</span><span class="tag">LLM embeddings</span><span class="tag">deflated Sharpe</span><span class="tag">cvxpy</span></div>
+      </div>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
+    </summary>
+    <div class="body">
+      <h4>Key findings</h4>
+      <div class="kpis">
+        <div class="kpi"><strong>0.43</strong><span>deflated Sharpe of the only surviving return signal (profitability) once all 89 trials are counted</span></div>
+        <div class="kpi"><strong>−15%</strong><span>QLIKE loss of a global LSTM vs pooled HAR at 22 days (Diebold-Mariano t down to −14)</span></div>
+        <div class="kpi"><strong>0.18 → 0.24</strong><span>risk-model calibration error when LSTM volatility forecasts are plugged in: worse, not better</span></div>
+      </div>
+      <div class="grid2" style="margin-top:8px">
+        <div>
+          <h4>Questions and results</h4>
+          <ul>
+            <li><b>Monthly returns:</b> among eight classic signals, only operating profitability is positive net of costs (Sharpe 0.64 net of 20 bp). Ridge, LightGBM, an MLP and a cross-sectional attention network add nothing.</li>
+            <li><b>Volatility:</b> the LSTM beats HAR by 5 / 13 / 15% at 1 / 5 / 22 days, but giving HAR the same intraday-range inputs recovers most of the gain; a genuine +9% edge remains at 22 days.</li>
+            <li><b>Risk models:</b> better volatility forecasts worsen the calibration of optimized portfolios, because common risk dominates and the optimizer exploits forecast noise.</li>
+            <li><b>10-K text:</b> LLM embeddings measure year-over-year similarity of annual reports; no marginal information (Fama-MacBeth t = 0.9 and −0.5).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How it is built</h4>
+          <ul>
+            <li><b>Point-in-time:</b> accounting data dated by SEC filing, every reported version kept; a truncation test finds 0 differences on 10,444 rows.</li>
+            <li><b>Survivorship measured:</b> historical index membership, ticker-to-CIK mapping with reuse detection, 19 sourced CIK successions.</li>
+            <li><b>Pre-registration:</b> each phase starts with a commit holding only the protocol and numbered expectations; misses are reported.</li>
+            <li><b>Statistics:</b> purged walk-forward with embargo, costs and delayed execution, Newey-West, deflated Sharpe, block bootstrap, Diebold-Mariano.</li>
+            <li><b>Reproducible:</b> one command reruns any phase and compares every output (bit-for-bit for phases 2A and 2B); 146 tests in CI.</li>
+          </ul>
+        </div>
+      </div>
+      <h4>Figures</h4>
+      <div class="grid2">
+        <div class="fig" style="margin-top:0"><img src="assets/quant/fig_trials.png" alt="Net Sharpe and deflated Sharpe of all 89 registered trials; none reaches the 0.95 threshold" style="width:100%;height:auto;display:block" loading="lazy"></div>
+        <div class="fig" style="margin-top:0"><img src="assets/quant/fig_volatility.png" alt="QLIKE gain of machine learning models over HAR by horizon" style="width:100%;height:auto;display:block" loading="lazy"></div>
+      </div>
+      <h4>Full stack</h4>
+      <table class="stack">
+        <tr><td>Data</td><td>SEC EDGAR XBRL filings, Yahoo Finance prices, Kenneth French factors; DuckDB and Parquet, write-once raw cache</td></tr>
+        <tr><td>Models</td><td>Ridge, LightGBM, MLP and cross-sectional attention (PyTorch), HAR, GARCH (arch), global LSTM; transformer embeddings for 10-K similarity</td></tr>
+        <tr><td>Portfolio</td><td>FF6 factor risk model, Grinold alphas, beta-neutral optimizer with turnover penalty (cvxpy)</td></tr>
+        <tr><td>Statistics</td><td>statsmodels, scipy: Newey-West, Fama-MacBeth, deflated Sharpe, block bootstrap, Diebold-Mariano</td></tr>
+        <tr><td>Engineering</td><td>YAML configs, seeds, append-only trial registry, reproduction command, pytest in GitHub Actions</td></tr>
+      </table>
+      <p class="note"><a href="https://github.com/valentinproux/quant-cross-section">Repository</a> · <a href="https://github.com/valentinproux/quant-cross-section/blob/main/report/report.pdf">9-page report (PDF)</a></p>
+    </div>
+  </details>
+
+
   <details class="item">
     <summary>
       <div>
@@ -684,24 +740,6 @@ footer p{margin:0;color:var(--sub)}
     </div>
   </details>
 
-  <details class="item">
-    <summary>
-      <div>
-        <p class="s-title">Cross-sectional equity research</p>
-        <p class="s-meta">Quant research · in progress</p>
-        <p class="s-line">A point-in-time research pipeline on S&amp;P 500 constituents from 2010 to 2025, built on free data only, with look-ahead tests and pre-registered signal tests.</p>
-        <div class="s-tags"><span class="tag">SEC XBRL</span><span class="tag">Fama-French</span><span class="tag">deflated Sharpe</span></div>
-      </div>
-      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
-    </summary>
-    <div class="body">
-      <ul>
-        <li>2.7M daily rows and 1.2M accounting facts with every reported version kept, available from the trading day after filing.</li>
-        <li>Look-ahead tests: zero differences on 10,444 rows after truncation; 0.991 correlation with the Fama-French market factor.</li>
-        <li>Signal tests with pre-registered expectations, an append-only trial registry and deflated Sharpe ratios.</li>
-      </ul>
-    </div>
-  </details>
 </section>
 
 </main>
