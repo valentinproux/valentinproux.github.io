@@ -170,7 +170,7 @@ footer p{margin:0;color:var(--sub)}
   <div class="chain" id="chain" aria-label="The chain I work across">
     <div><span class="n">1</span><h3>Data platform</h3><p>Ingestion, storage, transformations, a governed gold layer.</p><span class="w">Andera</span></div>
     <div><span class="n">2</span><h3>Knowledge layer</h3><p>Semantic cards, catalogues, documentation linked to tables.</p><span class="w">EDF</span></div>
-    <div><span class="n">3</span><h3>Retrieval</h3><p>Full-text, dense and hybrid search, rank fusion, reranking.</p><span class="w">EDF · RAG study · SecOps</span></div>
+    <div><span class="n">3</span><h3>Retrieval</h3><p>Full-text, dense and hybrid search, rank fusion, reranking.</p><span class="w">EDF · Andera · RAG study · SecOps</span></div>
     <div><span class="n">4</span><h3>Models &amp; agents</h3><p>Tool use, memory, single vs multi-agent, MCP, RL-trained agents.</p><span class="w">EDF · Andera · thesis</span></div>
     <div><span class="n">5</span><h3>Evaluation</h3><p>Benches from real usage, golden sets, paired statistics.</p><span class="w">EDF · thesis · quant research</span></div>
     <div><span class="n">6</span><h3>Production</h3><p>Environments, CI, guardrails, traces, orchestration.</p><span class="w">EDF · Andera · SecOps</span></div>
@@ -186,7 +186,7 @@ footer p{margin:0;color:var(--sub)}
     <summary>
       <div>
         <p class="s-title">EDF Trading · Applied AI Engineer</p>
-        <p class="s-meta">Optimisation &amp; Trading division · Paris · 2026 – now</p>
+        <p class="s-meta">Optimisation &amp; Trading division · Paris · Sep 2026 – now</p>
         <p class="s-line">An agentic analyst for energy traders: it finds the concept across thousands of pages of documentation, picks the right table among several hundred, computes, charts and cites every number. Architecture chosen through research on real usage.</p>
         <div class="s-tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">bge-m3</span><span class="tag">SQLite FTS5</span><span class="tag">hybrid retrieval</span><span class="tag">pandas · SQL</span><span class="tag">GitHub Actions</span></div>
       </div>
@@ -359,8 +359,8 @@ footer p{margin:0;color:var(--sub)}
       <div>
         <p class="s-title">Andera Partners · Data &amp; AI Engineer</p>
         <p class="s-meta">Private equity · Paris · Sep 2025 – Aug 2026 · work-study</p>
-        <p class="s-line">Only engineer in a new Digital &amp; Data team: built the data platform from scratch (about 30 sources, 150+ dbt models, ~100 daily users), then wired AI agents into its gold layer.</p>
-        <div class="s-tags"><span class="tag">Airbyte</span><span class="tag">S3</span><span class="tag">PySpark</span><span class="tag">dbt</span><span class="tag">PostgreSQL</span><span class="tag">Airflow · MWAA</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Dust</span></div>
+        <p class="s-line">Only engineer in a new Digital &amp; Data team: built the data platform from scratch (about 30 sources, 150+ dbt models, ~100 daily users), then the AI layer on top: a RAG pipeline over deal documents and agents on the gold layer.</p>
+        <div class="s-tags"><span class="tag">Airbyte</span><span class="tag">S3</span><span class="tag">PySpark</span><span class="tag">dbt</span><span class="tag">PostgreSQL</span><span class="tag">Airflow · MWAA</span><span class="tag">RAG · pgvector</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Dust</span></div>
       </div>
       <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
@@ -373,6 +373,7 @@ footer p{margin:0;color:var(--sub)}
           <ul>
             <li>The platform end to end: ingestion, raw storage, Spark processing, dbt layers from staging to gold, PostgreSQL serving, orchestration and CI/CD.</li>
             <li>A deterministic ESG engine: about 50 dbt tables and 200+ business rules in code for 250 portfolio companies, around 600 documents per campaign, fully auditable.</li>
+            <li>A RAG pipeline over deal documents (annual reports, term sheets, due diligence reports): classification and key-term extraction with embeddings in pgvector, evaluated on retrieval precision and answer faithfulness before rollout, then monitored in production.</li>
             <li>The agentic layer: Dust agents on the gold tables, then native LangChain / LangGraph agents behind an MCP server exposing gold tables and dbt docs as tools. The agent plans, queries, analyses and proposes analyses.</li>
           </ul>
         </div>
@@ -446,7 +447,7 @@ footer p{margin:0;color:var(--sub)}
         <tr><td>Storage</td><td>S3 raw zone on AWS; PostgreSQL gold layer with indexed views and read-only roles</td></tr>
         <tr><td>Processing</td><td>PySpark for heavy loads and history; dbt staging, intermediate and gold models with tests, docs and lineage</td></tr>
         <tr><td>Orchestration</td><td>Airflow on Amazon MWAA, Docker images</td></tr>
-        <tr><td>AI</td><td>Dust agents; LangChain and LangGraph agents; MCP server over gold tables and dbt documentation</td></tr>
+        <tr><td>AI</td><td>RAG over deal documents (embeddings, pgvector, retrieval-precision and faithfulness evaluation); Dust agents; LangChain and LangGraph agents; MCP server over gold tables and dbt documentation</td></tr>
         <tr><td>Production</td><td>GitHub CI/CD running dbt build and tests; AWS IAM and secrets; Lambda automations</td></tr>
       </table>
     </div>
@@ -457,8 +458,8 @@ footer p{margin:0;color:var(--sub)}
       <div>
         <p class="s-title">Data Clutcher · Data Science Consultant</p>
         <p class="s-meta">Consulting · Apr – Aug 2025 · internship</p>
-        <p class="s-line">Client-facing data science across several clients: campaign forecasting for esports channels on each client's data, and a logo-detection tool for images.</p>
-        <div class="s-tags"><span class="tag">forecasting</span><span class="tag">statistics</span><span class="tag">machine learning</span><span class="tag">computer vision</span><span class="tag">client delivery</span></div>
+        <p class="s-line">Client-facing data science across several clients: scoring and anomaly-detection models, campaign forecasting for esports channels, and a deep-learning logo detector in PyTorch.</p>
+        <div class="s-tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">PyTorch</span><span class="tag">forecasting</span><span class="tag">computer vision</span><span class="tag">client delivery</span></div>
       </div>
       <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
@@ -473,9 +474,14 @@ footer p{margin:0;color:var(--sub)}
           </ul>
         </div>
         <div>
+          <h4>Scoring and anomaly detection</h4>
+          <ul>
+            <li>Supervised and unsupervised models (Random Forest, XGBoost, Isolation Forest) for client scoring and anomaly detection.</li>
+            <li>Feature engineering, cross-validation and threshold tuning on AUC-ROC and F1.</li>
+          </ul>
           <h4>Logo detection in images</h4>
           <ul>
-            <li>A tool that detects brand logos in images, to measure sponsor visibility in esports content.</li>
+            <li>A deep-learning tool in PyTorch that detects brand logos in images, to measure sponsor visibility in esports content.</li>
             <li>Full loop: labelled data, detection model, evaluation on held-out images, a tool the team could run on new content.</li>
           </ul>
         </div>
@@ -750,7 +756,7 @@ footer p{margin:0;color:var(--sub)}
       <h2>Contact</h2>
       <p><a href="mailto:valentinn.prx@gmail.com">valentinn.prx@gmail.com</a> · <a href="https://github.com/valentinproux">GitHub</a> · <a href="https://www.linkedin.com/in/valentin-proux-5496a8279/">LinkedIn</a></p>
     </div>
-    <p class="mono">Python · PyTorch · LangGraph · LangChain · Google ADK · LiteLLM · MCP · Qdrant · FAISS · vLLM · TRL · FastAPI · Docker · GitHub Actions · dbt · PySpark · Airflow · AWS</p>
+    <p class="mono">Python · PyTorch · scikit-learn · XGBoost · LangGraph · LangChain · Google ADK · LiteLLM · MCP · Qdrant · FAISS · vLLM · TRL · FastAPI · Docker · GitHub Actions · dbt · PySpark · Airflow · AWS</p>
   </div>
 </footer>
 
