@@ -150,7 +150,7 @@ footer p{margin:0;color:var(--sub)}
 <header class="top">
   <div class="wrap">
     <b>Valentin Proux</b>
-    <nav aria-label="Sections"><a href="#chain">Overview</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#chain">Overview</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#open-source">Open source</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -171,9 +171,9 @@ footer p{margin:0;color:var(--sub)}
     <div><span class="n">1</span><h3>Data platform</h3><p>Ingestion, storage, transformations, a governed gold layer.</p><span class="w">Andera</span></div>
     <div><span class="n">2</span><h3>Knowledge layer</h3><p>Semantic cards, catalogues, documentation linked to tables.</p><span class="w">EDF</span></div>
     <div><span class="n">3</span><h3>Retrieval</h3><p>Full-text, dense and hybrid search, rank fusion, reranking.</p><span class="w">EDF · Andera · RAG study · SecOps</span></div>
-    <div><span class="n">4</span><h3>Models &amp; agents</h3><p>Tool use, memory, single vs multi-agent, MCP, RL-trained agents.</p><span class="w">EDF · Andera · thesis</span></div>
-    <div><span class="n">5</span><h3>Evaluation</h3><p>Benches from real usage, golden sets, paired statistics.</p><span class="w">EDF · thesis · quant research</span></div>
-    <div><span class="n">6</span><h3>Production</h3><p>Environments, CI, guardrails, traces, orchestration.</p><span class="w">EDF · Andera · SecOps</span></div>
+    <div><span class="n">4</span><h3>Models &amp; agents</h3><p>Tool use, memory, single vs multi-agent, MCP, RL-trained agents.</p><span class="w">EDF · Andera · thesis · LLM serving</span></div>
+    <div><span class="n">5</span><h3>Evaluation</h3><p>Benches from real usage, golden sets, paired statistics.</p><span class="w">EDF · thesis · quantskeptic</span></div>
+    <div><span class="n">6</span><h3>Production</h3><p>Environments, CI, guardrails, traces, orchestration.</p><span class="w">EDF · Andera · fraud detection</span></div>
   </div>
   <p class="chain-cap">Click any experience or project below to open its architecture, full stack and results.</p>
 </section>
@@ -499,14 +499,30 @@ footer p{margin:0;color:var(--sub)}
       <div>
         <p class="s-title">What does reinforcement learning really teach a search agent? <span class="badge">arXiv submission · endorsed</span></p>
         <p class="s-meta">MSc research · Université Paris Dauphine-PSL · 2026</p>
-        <p class="s-line">Search-R1 agents against fixed RAG, ReAct and IRCoT harnesses, then each RL checkpoint against its own base model with paired pass@k, to tell whether RL widens what an agent can solve or only makes it more reliable.</p>
-        <div class="s-tags"><span class="tag">Search-R1</span><span class="tag">Qwen2.5-3B</span><span class="tag">vLLM</span><span class="tag">TRL · GRPO</span><span class="tag">BM25 · E5 · FAISS</span><span class="tag">pass@k</span></div>
+        <p class="s-line">It makes the agent more reliable without widening what it can solve. One try of the RL-trained agent is worth about 1.5 tries of its base model, and a few hours of supervised fine-tuning recover the same gain.</p>
+        <div class="s-tags"><span class="tag">Search-R1</span><span class="tag">Qwen2.5-3B</span><span class="tag">vLLM</span><span class="tag">LoRA</span><span class="tag">BM25 · E5 · FAISS</span><span class="tag">pass@k</span></div>
       </div>
       <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
     </summary>
     <div class="body">
-      <p>Preprint being submitted to arXiv, endorsed by my thesis supervisor. Part 2 is still running.</p>
-      <h4>Result 1 · exact match (%), six systems on the same corpus and questions</h4>
+      <p>Preprint being submitted to arXiv, endorsed by my thesis supervisor. Public Search-R1 checkpoints are compared with their exact starting model on 500 multi-hop questions, 32 tries each, with an analysis plan frozen before the runs: about 520,000 trajectories on free Kaggle GPUs.</p>
+      <h4>Main result · the gap closes as tries accumulate</h4>
+      <div style="overflow-x:auto"><table class="cmp">
+        <thead><tr><th>HotpotQA, 3B models</th><th>Solved at the first try</th><th>Solved within 32 tries</th><th>One try is worth</th></tr></thead>
+        <tbody>
+        <tr><td>Base model</td><td class="n">25.0%</td><td class="n">69.2%</td><td class="n">1</td></tr>
+        <tr><td>Search-R1 PPO</td><td class="n">31.5%</td><td class="n">70.2%</td><td class="n">1.49 base tries</td></tr>
+        <tr><td>Search-R1 GRPO</td><td class="n">28.9%</td><td class="n">70.0%</td><td class="n">1.27 base tries</td></tr>
+        </tbody>
+      </table></div>
+      <ul style="margin-top:16px">
+        <li><b>A predictive exchange rate:</b> measured at the first try only, it predicts the agent's success within 32 tries to half a point.</li>
+        <li><b>A cheaper substitute:</b> supervised fine-tuning on 2,112 successful traces beats the PPO agent by 9 points at the first try and matches it at 32.</li>
+        <li><b>Out of distribution</b> (2WikiMultiHopQA), the frozen rule reports an expansion for GRPO, but the exchange rate written down beforehand explains it within 0.3 points.</li>
+        <li><b>At 7B,</b> the GRPO agent does not beat its base model, even at the first try.</li>
+      </ul>
+      <p class="note">With 500 questions, the test excludes an expansion above about 5 points, not one of 2 to 3 points.</p>
+      <h4>Preliminary study · exact match (%), six systems on the same corpus and questions</h4>
       <div class="fig" style="margin-top:0">
         <div class="cap"><span>100 questions per dataset · 1,200 trajectories</span><span class="legend"><span><i style="border-color:#CDD4E1;background:#CDD4E1"></i>NQ</span><span><i style="border-color:#8E9AB5;background:#8E9AB5"></i>TriviaQA</span><span><i style="border-color:#3557E8;background:#3557E8"></i>RL-trained</span></span></div>
         <svg viewBox="0 0 1000 250" role="img" aria-label="Exact match in percent, NQ then TriviaQA. Direct answer 15 and 29. Classic RAG 10 and 40. ReAct 10 and 31. IRCoT 9 and 36. Search-R1 PPO 23 and 47. Search-R1 GRPO 22 and 53.">
@@ -522,7 +538,7 @@ footer p{margin:0;color:var(--sub)}
     </svg>
       </div>
       <p class="note">The RL-trained agents win, and the gap comes from how they use retrieved evidence, not from better queries: fixed harnesses lose 18 to 24 of the 44 questions the model already knew once retrieval is added, RL agents lose 6 to 10.</p>
-      <h4>Part 2 · paired protocol, plan frozen before any run</h4>
+      <h4>Main study · paired protocol, plan frozen before any run</h4>
       <div class="fig" style="margin-top:0"><svg viewBox="0 0 1000 280" role="img" aria-label="A HotpotQA question goes to two policies from the same starting point: the base model and its RL checkpoint. Each alternates think, search and information steps against a closed BM25 environment over ten paragraphs. 32 samples per question feed paired pass@k curves with bootstrap bands and exact McNemar tests.">
       <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
       <rect class="box" x="20" y="105" width="150" height="70" rx="8"/><text class="t" x="34" y="132">HotpotQA question</text><text class="s" x="34" y="152">bridge or</text><text class="s" x="34" y="166">comparison</text>
@@ -542,8 +558,8 @@ footer p{margin:0;color:var(--sub)}
       <table class="stack">
         <tr><td>Models</td><td>Qwen2.5-3B base and Instruct; Search-R1 v0.3 checkpoints (PPO, GRPO)</td></tr>
         <tr><td>Inference</td><td>vLLM batch generation, 32 samples per question, resumable JSONL runs</td></tr>
-        <tr><td>Retrieval</td><td>BM25 (bm25s) and E5 + FAISS over wiki-18 subsets; closed per-question BM25 for part 2</td></tr>
-        <tr><td>Training</td><td>TRL GRPO mini-training (exploratory)</td></tr>
+        <tr><td>Retrieval</td><td>BM25 (bm25s) and E5 + FAISS over wiki-18 subsets; closed per-question BM25 for the main study</td></tr>
+        <tr><td>Training</td><td>LoRA supervised fine-tuning on successful traces; TRL GRPO mini-training (exploratory)</td></tr>
         <tr><td>Statistics</td><td>Unbiased pass@k, D(k) curves, multiplier bootstrap with simultaneous bands, exact McNemar, power analysis</td></tr>
         <tr><td>Compute</td><td>Free Kaggle T4 GPUs, kernels pushed and monitored from the CLI; pinned seeds and versions</td></tr>
       </table>
@@ -637,6 +653,7 @@ footer p{margin:0;color:var(--sub)}
         <li>Dense retrieval wins where vocabulary differs between query and page; lemmatised BM25 stays strong elsewhere.</li>
         <li>One encoder collapses cross-lingually because of hubness (ρ = −0.93); CSLS recovers up to 9 points.</li>
         <li>Per-language fusion weights recover up to 14 points at no cost.</li>
+        <li>A local LLM does not replace human relevance judges: Qwen2.5-7B agrees little with annotators (κ = 0.23) and doubles the apparent lead of dense retrieval over BM25.</li>
         <li>Leak-free dev/test splits, bootstrap intervals, corrected paired tests, robustness over 20 splits.</li>
       </ul>
       <p class="note"><a href="https://github.com/valentinproux/rag-retrieval-energie-fr">Repository and notebook</a></p>
@@ -686,6 +703,126 @@ footer p{margin:0;color:var(--sub)}
 <!-- ================= PROJECTS ================= -->
 <section class="sec" id="projects" aria-labelledby="proj-h">
   <div class="sec-h"><h2 id="proj-h">Projects</h2><button class="toggle" type="button" data-target="projects">Expand all</button></div>
+
+  <details class="item" id="fraud">
+    <summary>
+      <div>
+        <p class="s-title">Real-time fraud detection</p>
+        <p class="s-meta">Streaming ML · MLOps · December 2026</p>
+        <p class="s-line">A payment-scoring service that decides in milliseconds, notices when the traffic changes, retrains itself and swaps the model without restarting. Built around the production loop, not a record score.</p>
+        <div class="s-tags"><span class="tag">Redpanda · Kafka API</span><span class="tag">Redis</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span><span class="tag">MLflow</span><span class="tag">Evidently</span><span class="tag">Prometheus · Grafana</span></div>
+      </div>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
+    </summary>
+    <div class="body">
+      <div class="fig" style="margin-top:8px"><svg viewBox="0 0 1000 300" role="img" aria-label="Payments go from a generator to a feature worker that keeps state in Redis, then to a scoring API running LightGBM, which publishes accept, review or block decisions. A drift monitor reads the enriched stream, retrains a challenger and registers it in MLflow; the scoring API hot-reloads the promoted version.">
+        <defs><marker id="m9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
+        <rect class="box" x="20" y="40" width="150" height="80" rx="8"/><text class="t" x="34" y="66">Payments</text><text class="s" x="34" y="85">PaySim replay</text><text class="s" x="34" y="100">Redpanda topic</text>
+        <rect class="box code" x="230" y="40" width="190" height="80" rx="8"/><text class="t" x="244" y="66">Feature worker</text><text class="s" x="244" y="85">reads past state only</text><text class="s" x="244" y="100">then updates it</text>
+        <rect class="box llm" x="480" y="40" width="210" height="80" rx="8"/><text class="t" x="494" y="66">Scoring API</text><text class="s" x="494" y="85">FastAPI + LightGBM</text><text class="s" x="494" y="100">thresholds set by cost</text>
+        <rect class="box out" x="750" y="40" width="230" height="80" rx="8"/><text class="out-t" x="764" y="66">Decision</text><text class="out-s" x="764" y="85">accept, review or block</text><text class="out-s" x="764" y="100">p99 5 ms end to end</text>
+        <rect class="box data" x="230" y="200" width="190" height="80" rx="8"/><text class="t" x="244" y="226">Redis</text><text class="s" x="244" y="245">state per customer</text><text class="s" x="244" y="260">and per recipient</text>
+        <rect class="box code" x="480" y="200" width="210" height="80" rx="8"/><text class="t" x="494" y="226">Drift monitor</text><text class="s" x="494" y="245">Evidently, last 10,000 tx</text><text class="s" x="494" y="260">retrains a challenger</text>
+        <rect class="box data" x="750" y="200" width="230" height="80" rx="8"/><text class="t" x="764" y="226">MLflow registry</text><text class="s" x="764" y="245">promoted only if better</text><text class="s" x="764" y="260">and cheaper</text>
+        <path class="e" d="M170,80H228" marker-end="url(#m9)"/>
+        <path class="e" d="M420,80H478" marker-end="url(#m9)"/>
+        <path class="e" d="M690,80H748" marker-end="url(#m9)"/>
+        <path class="e" d="M325,120V198" marker-end="url(#m9)"/>
+        <path class="e d" d="M440,80V240H478" marker-end="url(#m9)"/>
+        <path class="e" d="M690,240H748" marker-end="url(#m9)"/>
+        <path class="e d" d="M865,200V160H585V122" marker-end="url(#m9)"/>
+        <text class="s" x="640" y="152">hot reload, no restart</text>
+      </svg></div>
+      <h4>Measured results</h4>
+      <div class="kpis">
+        <div class="kpi"><strong>5 ms</strong><span>p99 end-to-end latency at 200 transactions/s, over 12,002 transactions (p50 2 ms)</span></div>
+        <div class="kpi"><strong>19.1% → 2.3%</strong><span>alert rate on the same drifted traffic, old model vs automatically retrained model; fraud recall 32.8% → 36.4%</span></div>
+        <div class="kpi"><strong>0.18 s</strong><span>to hot-reload the promoted model in the API, without a restart</span></div>
+      </div>
+      <p class="note">Measured on a laptop (Apple M4), whole stack in Docker, on PaySim, a synthetic dataset. Fraud labels are assumed to arrive instantly.</p>
+      <h4>Design choices</h4>
+      <ul>
+        <li><b>One feature implementation</b> for training and serving; a test replays 10,000 transactions both ways and requires identical features.</li>
+        <li><b>A dataset shortcut refused:</b> PaySim's balance columns give the frauds away (PR-AUC 0.987). The served model does without them, at 0.361, and still avoids 80.8% of the fraud cost on the test period.</li>
+        <li><b>Promotion test:</b> a challenger must improve PR-AUC and cost less than the current model with re-tuned thresholds.</li>
+      </ul>
+      <p class="note"><a href="https://github.com/valentinproux/realtime-fraud-detection">Repository</a> · <a href="https://github.com/valentinproux/realtime-fraud-detection/blob/main/docs/demo.gif">Drift demo (GIF)</a></p>
+    </div>
+  </details>
+
+  <details class="item" id="serving">
+    <summary>
+      <div>
+        <p class="s-title">LLM serving on low-cost GPUs</p>
+        <p class="s-meta">Inference benchmark · December 2026 · in progress</p>
+        <p class="s-line">What matters when serving an open LLM on NVIDIA T4s: latency, throughput and quality of Qwen2.5 1.5B, 3B and 7B under vLLM. So far, 4-bit AWQ shows no measurable quality loss on the 7B.</p>
+        <div class="s-tags"><span class="tag">vLLM</span><span class="tag">Qwen2.5</span><span class="tag">AWQ · GPTQ</span><span class="tag">lm-evaluation-harness</span><span class="tag">Kaggle T4</span></div>
+      </div>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
+    </summary>
+    <div class="body">
+      <h4>Findings so far</h4>
+      <div class="kpis">
+        <div class="kpi"><strong>635 vs 33</strong><span>output tokens/s with 16 concurrent chat requests on the 1.5B: vLLM vs a plain transformers loop</span></div>
+        <div class="kpi"><strong>+1.2 ± 3.4</strong><span>points on GSM8K for the 7B in 4-bit AWQ against fp16: no measurable loss</span></div>
+        <div class="kpi"><strong>−11.2 ± 4.9</strong><span>points on GSM8K for the 3B against the 7B: model size costs more than quantization</span></div>
+      </div>
+      <h4>Throughput by load, output tokens/s</h4>
+      <div style="overflow-x:auto"><table class="cmp">
+        <thead><tr><th>Model (fp16)</th><th>GPUs</th><th>Chat, 1 request</th><th>Chat, 16</th><th>Chat, 64</th><th>RAG, 64</th></tr></thead>
+        <tbody>
+        <tr><td>Qwen2.5 1.5B</td><td>1 × T4</td><td class="n">55</td><td class="n">635</td><td class="n">1,139</td><td class="n">63</td></tr>
+        <tr><td>Qwen2.5 3B</td><td>1 × T4</td><td class="n">23</td><td class="n">352</td><td class="n">672</td><td class="n">42</td></tr>
+        <tr><td>Qwen2.5 7B</td><td>2 × T4</td><td class="n">12</td><td class="n">301</td><td class="n">599</td><td class="n">40</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Chat: 256 tokens in, 256 out. RAG: 2,000 in, 64 out; long prompts cap throughput. Mean of 3 repetitions; ± are 95% intervals.</p>
+      <h4>Protocol</h4>
+      <ul>
+        <li>Closed-loop load, warmup before every point, fixed output lengths, prompts never reused on the same server; interrupted runs resume.</li>
+        <li>Quality scored on each configuration as served: 250 GSM8K and 1,140 MMLU questions.</li>
+        <li>Still to come: speed of the 4-bit models, prefix caching, speculative decoding and cost per million tokens.</li>
+      </ul>
+      <p class="note"><a href="https://github.com/valentinproux/llm-serving-bench">Repository</a></p>
+    </div>
+  </details>
+
+  <details class="item" id="quantskeptic">
+    <summary>
+      <div>
+        <p class="s-title">quantskeptic · is your backtest real?</p>
+        <p class="s-meta">Open-source Python library · on PyPI · v0.2.0</p>
+        <p class="s-line">A tested library that tells a real trading signal from the luckiest of a thousand noise strategies: deflated Sharpe ratio, purged cross-validation, probability of backtest overfitting.</p>
+        <div class="s-tags"><span class="tag">Python</span><span class="tag">NumPy · pandas</span><span class="tag">scikit-learn compatible</span><span class="tag">strict mypy</span><span class="tag">PyPI</span><span class="tag">MIT</span></div>
+      </div>
+      <span class="more"><span class="lbl-open">Show details</span><span class="lbl-close">Hide details</span><span class="chev" aria-hidden="true">▾</span></span>
+    </summary>
+    <div class="body">
+      <div class="grid2">
+        <div>
+          <h4>Why it exists</h4>
+          <p>Search 1,000 trading rules on pure noise and the best one shows an annualised Sharpe ratio of about 1.0. A naive significance test calls it real in 66% of the markets; the deflated Sharpe ratio, which counts the trials, in none. Out of sample, the rule earns nothing.</p>
+          <h4>What is inside</h4>
+          <ul>
+            <li>Sharpe statistics robust to fat tails and autocorrelation, bootstrap intervals, tests of equal Sharpe ratios.</li>
+            <li>Selection bias and multiple testing: deflated Sharpe, Reality Check, SPA, Romano-Wolf StepM.</li>
+            <li>Purged and combinatorial cross-validation: with overlapping labels, shuffled K-fold inflates accuracy by 13 to 23 points; purging brings the bias to about zero.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Best of N noise rules, in sample and out</h4>
+          <div class="fig" style="margin-top:0"><img src="assets/quantskeptic/mining_noise_sharpe.png" alt="Sharpe ratio of the best of N noise rules: it grows to about 1.0 in sample as N reaches 1,000 and stays near 0 out of sample" style="width:100%;height:auto;display:block" loading="lazy"></div>
+        </div>
+      </div>
+      <h4>Engineering</h4>
+      <ul>
+        <li>Every function cites its paper and equation, and is checked against closed forms, published values or Monte Carlo.</li>
+        <li>Seven reproducible studies, including an audit of 48 trend rules on the US market, 1928–2018: none beats the market significantly.</li>
+        <li>CI on Python 3.11 to 3.13 with at least 90% test coverage.</li>
+      </ul>
+      <p class="note"><code>pip install quantskeptic</code> · <a href="https://pypi.org/project/quantskeptic/">PyPI</a> · <a href="https://valentinproux.github.io/quantskeptic/">Documentation</a> · <a href="https://github.com/valentinproux/quantskeptic">Repository</a></p>
+    </div>
+  </details>
 
   <details class="item">
     <summary>
@@ -748,6 +885,23 @@ footer p{margin:0;color:var(--sub)}
 
 </section>
 
+<!-- ================= OPEN SOURCE ================= -->
+<section class="sec" id="open-source" aria-labelledby="oss-h">
+  <div class="sec-h"><h2 id="oss-h">Open-source contributions</h2></div>
+  <p class="s-line">Bug fixes proposed to Python libraries for data and machine learning. All six pull requests were opened in December 2026 and are under review.</p>
+  <div style="overflow-x:auto;margin-top:14px"><table class="cmp">
+    <thead><tr><th>Library</th><th>Fix</th><th>Pull request</th></tr></thead>
+    <tbody>
+    <tr><td>mteb</td><td>Two tasks numbered their labels in a random order, so average precision changed between runs; the fix sorts them first.</td><td><a href="https://github.com/embeddings-benchmark/mteb/pull/6551">#6551</a></td></tr>
+    <tr><td>pandera</td><td>Validation decorators failed on methods when an optional argument was left out.</td><td><a href="https://github.com/unionai-oss/pandera/pull/2836">#2836</a></td></tr>
+    <tr><td>bm25s</td><td>Tied scores came back in a different order on each backend; the fix makes NumPy and Numba break ties like JAX.</td><td><a href="https://github.com/xhluca/bm25s/pull/250">#250</a></td></tr>
+    <tr><td>tslearn</td><td>Rounding errors made the scaler turn some constant series into ±1 instead of 0.</td><td><a href="https://github.com/tslearn-team/tslearn/pull/918">#918</a></td></tr>
+    <tr><td>datasketch</td><td>The async LSH index on Redis could not be opened with more than 256 bands.</td><td><a href="https://github.com/ekzhu/datasketch/pull/470">#470</a></td></tr>
+    <tr><td>category_encoders</td><td>The hashing encoder crashed on cells holding lists or arrays.</td><td><a href="https://github.com/scikit-learn-contrib/category_encoders/pull/672">#672</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 </main>
 
 <footer id="contact">
@@ -756,7 +910,7 @@ footer p{margin:0;color:var(--sub)}
       <h2>Contact</h2>
       <p><a href="mailto:valentinproux2@gmail.com">valentinproux2@gmail.com</a> · <a href="https://github.com/valentinproux">GitHub</a> · <a href="https://www.linkedin.com/in/valentin-proux-5496a8279/">LinkedIn</a></p>
     </div>
-    <p class="mono">Python · PyTorch · scikit-learn · XGBoost · LangGraph · LangChain · Google ADK · LiteLLM · MCP · Qdrant · FAISS · vLLM · TRL · FastAPI · Docker · GitHub Actions · dbt · PySpark · Airflow · AWS</p>
+    <p class="mono">Python · PyTorch · scikit-learn · XGBoost · LightGBM · LangGraph · LangChain · Google ADK · LiteLLM · MCP · Qdrant · FAISS · vLLM · TRL · FastAPI · Docker · GitHub Actions · MLflow · Kafka · Redis · Prometheus · dbt · PySpark · Airflow · AWS</p>
   </div>
 </footer>
 
