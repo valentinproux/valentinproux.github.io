@@ -23,7 +23,7 @@
 <canvas id="field" aria-hidden="true"></canvas>
 
 <nav class="dock" aria-label="Sections">
-  <a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#open-source">Open source</a><a href="#contact">Contact</a>
+  <a href="#path">My path</a><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#open-source" class="xs">Open source</a><a href="#contact">Contact</a>
 </nav>
 
 <main>
@@ -33,72 +33,127 @@
     <h1><span>Valentin</span> <span>Proux</span></h1>
   </div>
   <div class="hero-foot">
-    <p class="lead">Data scientist and applied AI engineer. I build the data platform, the agents that run on it, and the tests that say whether any of it is real.</p>
+    <p class="lead">Data scientist and applied AI engineer. I build data platforms, the AI agents that run on them, and the tests that prove they work.</p>
     <div>
-      <p>Now at EDF Trading. Before that, Andera Partners and Data Clutcher. MSc in Information Systems Engineering and AI, Université Paris Dauphine-PSL.</p>
-      <p class="links"><a href="https://github.com/valentinproux">GitHub</a><a href="https://www.linkedin.com/in/valentin-proux-5496a8279/">LinkedIn</a><a href="mailto:valentinproux2@gmail.com">Email</a></p>
+      <p>Now at EDF, in the Optimisation &amp; Trading Division, where I build an AI analyst.</p>
+      <p class="links"><a href="#path">My path</a><a href="#glance">All projects</a><a href="https://github.com/valentinproux">GitHub</a><a href="https://www.linkedin.com/in/valentin-proux-5496a8279/">LinkedIn</a><a href="mailto:valentinproux2@gmail.com">Email</a></p>
     </div>
+  </div>
+</section>
+
+<section class="lab path" id="path" data-ground="white">
+  <div class="copy">
+    <h2>My path</h2>
+    <p>First the models, then a whole data and AI platform, now AI agents.</p>
+  </div>
+  <div class="stage" data-form="path" role="img" aria-label="Three steps, each larger than the last: predictive models, a data and AI platform, an AI agent."></div>
+  <ol class="steps">
+    <li><p class="when">April to August 2025</p><h3>Data Clutcher</h3><p class="role">Data science consultant, internship</p><p>Forecasting, scoring and image recognition models, delivered to several clients.</p><a href="#clutcher">What I did there</a></li>
+    <li><p class="when">September 2025 to August 2026</p><h3>Andera Partners</h3><p class="role">Data &amp; AI engineer, work-study</p><p>The data and AI platform of a private equity firm, built from scratch as the only engineer.</p><a href="#s-andera">See the project</a></li>
+    <li class="now"><p class="when">Since September 2026</p><h3>EDF</h3><p class="role">Applied AI engineer, Optimisation &amp; Trading Division</p><p>An AI analyst that answers questions on the division's data, with its sources.</p><a href="#work">See the project</a></li>
+  </ol>
+  <p class="school"><b>Université Paris Dauphine-PSL</b><span>MSc in Information Systems Engineering and Artificial Intelligence. Thesis on reinforcement learning for search agents.</span><a href="#research">See the thesis</a></p>
+</section>
+
+<section class="lab glance" id="glance" data-ground="white">
+  <h2>The projects at a glance</h2>
+  <div class="cols3">
+    <div><h3>At work</h3><ul>
+      <li><a href="#work"><b>AI data analyst</b><span>EDF. Ask a question in French, get a sourced answer and a chart.</span></a></li>
+      <li><a href="#s-andera"><b>Data &amp; AI platform</b><span>Andera Partners. From scattered data to one platform used every day.</span></a></li>
+    </ul></div>
+    <div><h3>Research</h3><ul>
+      <li><a href="#research"><b>What RL teaches a search agent</b><span>Master's thesis, being submitted to arXiv.</span></a></li>
+      <li><a href="#s-quant"><b>Predicting stock returns</b><span>89 strategies tested on the S&amp;P 500, every one counted.</span></a></li>
+      <li><a href="#s-speed"><b>Search in energy reports</b><span>Fifteen search methods compared, in six languages.</span></a></li>
+    </ul></div>
+    <div><h3>Personal projects</h3><ul>
+      <li><a href="#projects"><b>quantskeptic</b><span>A Python library that spots lucky trading strategies.</span></a></li>
+      <li><a href="#s-fraud"><b>Real-time fraud detection</b><span>A payment-scoring service that retrains itself.</span></a></li>
+      <li><a href="#s-speed"><b>LLM serving benchmark</b><span>How fast a small GPU can run a language model.</span></a></li>
+      <li><a href="#secops"><b>SecOps AI Copilot</b><span>An agent that sorts security alerts and drafts fixes.</span></a></li>
+    </ul></div>
   </div>
 </section>
 
 <section class="chapter" id="work" data-ground="petrol">
   <div class="copy">
-    <p class="where">EDF Trading, Applied AI Engineer, since September 2026</p>
-    <h2>Twenty model calls became three.</h2>
-    <p>Energy traders ask a question in plain French. The assistant finds the right table among several hundred, computes the answer, draws the chart and cites every number.</p>
-    <p>The first version was a team of eight agents. I traced every turn, classified every failure, and rebuilt it as a single one.</p>
-    <dl class="facts"><div><dt>÷ 1.7</dt><dd>median time to answer an analyst</dd></div><div><dt>57 pages</dt><dd>of research behind the rebuild</dd></div></dl>
-    <a class="open" href="#edf">See the architecture</a>
+    <p class="where"><b>At work</b> EDF, Optimisation &amp; Trading Division</p>
+    <h2>An AI analyst for energy data</h2>
+    <p class="what">You ask a question in French. It finds the right data, does the calculation, draws the chart and shows its sources.</p>
+    <dl class="brief"><div><dt>Problem</dt><dd>Hundreds of data tables, thousands of pages of documentation, and a query to write for every answer.</dd></div><div><dt>What I built</dt><dd>An assistant that can only read. The AI chooses the steps, code does the maths, and any number that cannot be traced to the data is hidden.</dd></div><div><dt>Result</dt><dd>3 model calls per question instead of 20, and answers 1.7 times faster.</dd></div></dl>
+    <a class="open" href="#edf">See how it works</a>
   </div>
   <div class="viz">
-    <div class="stage" data-form="agents" role="img" aria-label="October version: an orchestrator, four specialists and three planners, about 20 model calls per numeric question. November version: one agent, three calls.">
+    <p class="ask">“What was the average spot price last week?”</p>
+    <div class="stage" data-form="agents" role="img" aria-label="First version: the question bounces between eight agents for 20 model calls. Current version: one agent finds the table, computes and draws the chart, then answers, in three calls.">
       <div class="labels s0">
         <span style="left:50%;top:50%" class="mid">orchestrator</span>
         <span style="left:20%;top:12%">documentation</span><span style="left:50%;top:5%">data store</span><span style="left:80%;top:12%">analysis</span><span style="left:90%;top:50%">charts</span>
         <span style="left:80%;top:86%" class="lo">planner</span><span style="left:50%;top:94%" class="lo">planner</span><span style="left:20%;top:86%" class="lo">planner</span>
       </div>
-      <div class="labels s1"><span style="left:18%;top:50%">find the table</span><span style="left:50%;top:50%">read, compute, chart</span><span style="left:82%;top:50%">answer</span></div>
+      <div class="labels s1"><span class="k2">the average</span></div>
     </div>
-    <div class="ctl"><div class="seg" role="group" aria-label="Version of the assistant"><button type="button" data-s="0">October: 8 agents</button><button type="button" data-s="1">November: 1 agent</button></div><p class="count" aria-hidden="true">model call <b id="calls">1</b></p></div>
+    <p class="say" aria-hidden="true"><b id="calls">1</b><span id="callsay">The question reaches the orchestrator</span></p>
+    <div class="ctl"><div class="seg" role="group" aria-label="Version of the assistant"><button type="button" data-s="0">First version, 8 agents</button><button type="button" data-s="1">Now, 1 agent</button></div><p class="fine">Illustration, not real data.</p></div>
   </div>
 </section>
 
-<section class="chapter flip" data-ground="lilac">
+<section class="chapter flip" id="s-andera" data-ground="lilac">
   <div class="copy">
-    <p class="where">Andera Partners, Data &amp; AI Engineer, September 2025 to August 2026</p>
-    <h2>Thirty sources, one engineer, a hundred people a day.</h2>
-    <p>A private equity firm with data spread across CRMs, accounting tools and questionnaires, and no platform. I was the only engineer. I built it from scratch, then put the AI layer on top.</p>
-    <dl class="facts"><div><dt>200+</dt><dd>ESG rules in code, for 250 companies</dd></div><div><dt>RAG and agents</dt><dd>on deal documents and the gold tables</dd></div></dl>
+    <p class="where"><b>At work</b> Andera Partners, private equity</p>
+    <h2>A data &amp; AI platform, from scratch</h2>
+    <p class="what">One place where all the firm's data arrives, gets cleaned and tested, and feeds its reports and AI agents.</p>
+    <dl class="brief"><div><dt>Problem</dt><dd>Data scattered across CRMs, accounting, investor tools and questionnaires. No platform, and one engineer: me.</dd></div><div><dt>What I built</dt><dd>The whole chain, from ingestion to reporting. Then the AI layer: search over deal documents, and agents that query the clean data.</dd></div><div><dt>Result</dt><dd>30 sources in one place, 150+ tested data models, 100 people using it every day.</dd></div></dl>
     <a class="open" href="#andera">See the platform</a>
   </div>
   <div class="viz">
-    <div class="stage" data-form="platform" role="img" aria-label="About 30 data sources flow through more than 150 dbt models to about 100 daily users. One dot for each."></div>
-    <div class="ctl cols"><p><b>~30</b> sources</p><p><b>150+</b> dbt models</p><p><b>~100</b> daily users</p></div>
+    <div class="stage" data-form="platform" role="img" aria-label="Before: 30 sources scattered with nothing between them and the users. After: they flow through 150 data models to 100 daily users. One dot for each."></div>
+    <div class="swap"><p class="s0 big">CRMs, accounting, investor tools, questionnaires: nothing talks to anything.</p><div class="s1 cols"><p><b>30</b> sources</p><p><b>150+</b> cleaned and tested models</p><p><b>100</b> daily users</p></div></div>
+    <div class="ctl"><div class="seg" role="group" aria-label="Before or after the platform"><button type="button" data-s="0">Before</button><button type="button" data-s="1">With the platform</button></div><p class="fine">One dot for each source, model and user.</p></div>
   </div>
 </section>
 
 <section class="chapter wide" id="research" data-ground="white">
   <div class="copy">
-    <p class="where">MSc research, Université Paris Dauphine-PSL, 2026</p>
+    <p class="where"><b>Research</b> Master's thesis, Université Paris Dauphine-PSL</p>
     <h2>What does reinforcement learning really teach a search agent?</h2>
-    <p>Mostly, to get there sooner. On the first try, the trained agent solves more questions. Give both agents 32 tries and the lead almost disappears.</p>
+    <div><p class="what">A search agent is a language model that looks things up before it answers. Training it with rewards makes it better, but at what?</p><p>At getting there sooner. It solves more on the first try, but give both agents 32 tries and the lead almost disappears.</p></div>
   </div>
   <div class="viz">
-    <div class="ctl two"><p><b data-a="25.0%" data-b="69.2%">25.0%</b> base model</p><p><b data-a="31.5%" data-b="70.2%">31.5%</b> trained with RL (PPO)</p></div>
+    <div class="ctl two"><p><b data-a="25.0%" data-b="69.2%">25.0%</b> solved without the training</p><p><b data-a="31.5%" data-b="70.2%">31.5%</b> solved with it</p></div>
     <div class="stage" data-form="questions" role="img" aria-label="500 questions per agent. First try: the base model solves 25.0%, the RL agent 31.5%. Within 32 tries: 69.2% and 70.2%."></div>
-    <div class="ctl"><div class="seg" role="group" aria-label="Number of tries"><button type="button" data-s="0">First try</button><button type="button" data-s="1">Within 32 tries</button></div><p class="fine">Each dot is one of 500 HotpotQA questions, coloured when solved. Counts are exact, positions are shuffled.</p></div>
+    <div class="ctl"><div class="seg" role="group" aria-label="Number of tries"><button type="button" data-s="0">First try</button><button type="button" data-s="1">Within 32 tries</button></div><p class="swap talk"><span class="s0">One try each: the trained agent leads by 6.5 points.</span><span class="s1">32 tries each: only 1 point left.</span></p></div>
+    <p class="fine">Each dot is one of 500 questions (HotpotQA), coloured when solved. Counts are exact, positions are shuffled.</p>
   </div>
   <div class="after">
-    <p>One try of the RL agent is worth about 1.5 tries of its base model, and a few hours of supervised fine-tuning recover the same gain. The analysis plan was frozen before the runs: about 520,000 trajectories, on free Kaggle GPUs. The preprint is being submitted to arXiv.</p>
+    <p>One try of the trained agent is worth 1.5 tries of its base model, and a few hours of simpler, supervised training recover the same gain. The method was fixed before the runs: 520,000 attempts, on free GPUs.</p>
     <a class="open" href="#thesis">Read the method and results</a>
   </div>
 </section>
 
-<section class="lab" data-ground="yellow">
+<section class="chapter" id="s-quant" data-ground="white">
   <div class="copy">
-    <p class="where">quantskeptic, open-source Python library, on PyPI</p>
-    <h2>Is your backtest real, or did you just get lucky?</h2>
-    <p>Every line below is pure noise. Try more strategies and the best one looks brilliant. What it does next is a coin toss.</p>
+    <p class="where"><b>Research</b> Independent study on the S&amp;P 500</p>
+    <h2>Can public data predict stock returns?</h2>
+    <p class="what">I tested 89 strategies, from classic signals to deep learning, and counted every attempt.</p>
+    <dl class="brief"><div><dt>Problem</dt><dd>Try enough strategies and one always looks good by chance.</dd></div><div><dt>What I built</dt><dd>A full research pipeline on free data, with each experiment written down before it ran.</dd></div><div><dt>Result</dt><dd>None of the 89 passed. Machine learning did help on one thing: predicting volatility.</dd></div></dl>
+    <a class="open" href="#quant">Read the research</a>
+  </div>
+  <div class="viz">
+    <div class="stage" data-form="trials" role="img" aria-label="89 dots jump towards a bar set at 0.95. None reaches it. The best single signal peaks at 0.43.">
+      <div class="labels always bars"><span style="top:9.5%">0.95, the score needed</span><span class="best" style="top:59%">0.43, the best single signal</span></div>
+    </div>
+    <p class="fine">One dot per strategy. The two scores are real (deflated Sharpe ratio), the other heights are illustrative.</p>
+  </div>
+</section>
+
+<section class="lab" id="projects" data-ground="yellow">
+  <div class="copy">
+    <p class="where"><b>Personal project</b> Open-source Python library, on PyPI</p>
+    <h2>quantskeptic: skill, or just luck?</h2>
+    <p class="what">A library that tells whether a trading strategy is really good, or only the luckiest of the many you tried.</p>
+    <p>Try it: every line below is pure noise. Add strategies and the best one looks brilliant. What it does next is a coin toss.</p>
   </div>
   <div class="play">
     <div class="chart"><canvas id="luck" role="img" aria-label="Simulated random strategies. The best one rises during the backtest and goes nowhere afterwards."></canvas></div>
@@ -118,59 +173,48 @@
   <div class="after"><p><code>pip install quantskeptic</code></p><a class="open" href="#quantskeptic">What is in the library</a></div>
 </section>
 
-<section class="lab survive" data-ground="white">
+<section class="chapter" id="s-fraud" data-ground="night">
   <div class="copy">
-    <p class="where">Independent quant research, S&amp;P 500, 2010 to 2025</p>
-    <h2>I tried 89 strategies. None passed.</h2>
-    <p>Every experiment was registered before it ran, and every trial was counted. The best return signal, profitability, looked fine on its own. It did not survive the count.</p>
-    <a class="open" href="#quant">Read the research</a>
-  </div>
-  <div class="gauge" role="img" aria-label="Deflated Sharpe ratio of the best return signal: 0.43. Threshold to pass: 0.95.">
-    <div class="track"><i style="width:43%"></i><s style="left:95%"></s></div>
-    <p class="g1"><b>0.43</b> the best return signal</p>
-    <p class="g2"><b>0.95</b> needed to pass</p>
-    <p class="fine">Deflated Sharpe ratio, once all 89 trials are counted.</p>
-  </div>
-</section>
-
-<section class="chapter" id="projects" data-ground="night">
-  <div class="copy">
-    <p class="where">Real-time fraud detection, December 2026</p>
-    <h2>The traffic changed. The model replaced itself.</h2>
-    <p>A payment-scoring service that decides in milliseconds, notices when its traffic drifts, trains a challenger and swaps it in without restarting.</p>
-    <dl class="facts"><div><dt>5 ms</dt><dd>end to end for 99% of payments, at 200 per second</dd></div><div><dt>0.18 s</dt><dd>to load the new model, with no restart</dd></div></dl>
-    <a class="open" href="#fraud">See the production loop</a>
+    <p class="where"><b>Personal project</b> Machine learning in production</p>
+    <h2>Fraud detection that retrains itself</h2>
+    <p class="what">A service that scores each payment in milliseconds: accept, review or block.</p>
+    <dl class="brief"><div><dt>Problem</dt><dd>Habits change. A fraud model that was right starts raising false alarms.</dd></div><div><dt>What I built</dt><dd>A service that notices the change, trains a new model, checks that it is better, and swaps it in without stopping.</dd></div><div><dt>Result</dt><dd>Alerts down from 19.1% to 2.3% of payments, 5&nbsp;ms per decision, 0.18&nbsp;s to change model.</dd></div></dl>
+    <a class="open" href="#fraud">See the full loop</a>
   </div>
   <div class="viz">
-    <div class="stage" data-form="fraud" role="img" aria-label="Payments stream through a model. After drift, the old model raises alerts on 19.1% of payments; the retrained model on 2.3%.">
-      <div class="labels always"><span style="left:86%;top:6%">alerts</span><span style="left:86%;top:92%">accepted</span><span style="left:44%;top:80%">model</span></div>
+    <div class="stage" data-form="fraud" role="img" aria-label="Payments stream through a model. After the change in traffic, the old model raises alerts on 19.1% of payments; the retrained model on 2.3%.">
+      <div class="labels always"><span style="left:12%;top:18%">payments</span><span style="left:86%;top:6%">alerts</span><span style="left:86%;top:92%">accepted</span><span style="left:44%;top:80%">model</span></div>
     </div>
     <div class="ctl"><div class="seg" role="group" aria-label="Model in service"><button type="button" data-s="0">Old model</button><button type="button" data-s="1">Retrained model</button></div><p class="count"><b data-a="19.1%" data-b="2.3%">19.1%</b> of payments raise an alert</p></div>
-    <p class="fine">Same drifted traffic, on PaySim, a synthetic dataset. Fraud recall also rises, from 32.8% to 36.4%.</p>
+    <p class="fine">Same traffic in both cases, from a synthetic dataset (PaySim). The retrained model also catches more fraud: 36.4% against 32.8%. 5 ms is the time that 99% of payments stay under.</p>
   </div>
 </section>
 
-<section class="lab speed" data-ground="sky">
+<section class="lab speed" id="s-speed" data-ground="sky">
   <div class="copy">
-    <h2>Speed, at its real speed.</h2>
-    <p>Two of my benchmarks, replayed in real time. Nothing is accelerated.</p>
+    <h2>Two benchmarks, at their real speed</h2>
+    <p class="what">What you see below takes the time it really took. Nothing is accelerated.</p>
   </div>
   <div class="race" id="race-llm">
-    <h3>1,000 tokens from the same small model</h3>
-    <div class="lane"><p>vLLM <span><b data-n="0">0</b> tokens</span></p><canvas aria-hidden="true"></canvas></div>
+    <p class="where"><b>Personal project</b> LLM serving on low-cost GPUs</p>
+    <h3>How should you run a language model on a small GPU?</h3>
+    <p>Same model, same 1,000 tokens to write. One side uses vLLM, a specialised engine, the other a plain loop.</p>
+<div class="lane"><p>vLLM <span><b data-n="0">0</b> tokens</span></p><canvas aria-hidden="true"></canvas></div>
     <div class="lane"><p>Plain transformers loop <span><b data-n="1">0</b> tokens</span></p><canvas aria-hidden="true"></canvas></div>
     <div class="foot"><p>635 against 33 tokens per second. Qwen2.5 1.5B on a T4 GPU, 16 chat requests at once.</p><p><button type="button" class="btn">Run again</button> <a class="open" href="#serving">See the benchmark</a></p></div>
   </div>
   <div class="race" id="race-rag">
-    <h3>One search through 2,225 pages of energy reports</h3>
-    <div class="lane bar"><p>Hybrid search <span><b data-n="0">0 ms</b></span></p><i><u></u></i><em>quality 0.610</em></div>
+    <p class="where"><b>Research</b> Search in French energy reports</p>
+    <h3>Is a slower, smarter search worth the wait?</h3>
+    <p>One question, 2,225 pages to search. The second method reads the results again to sort them better.</p>
+<div class="lane bar"><p>Hybrid search <span><b data-n="0">0 ms</b></span></p><i><u></u></i><em>quality 0.610</em></div>
     <div class="lane bar"><p>Hybrid search with a reranker <span><b data-n="1">0 ms</b></span></p><i><u></u></i><em>quality 0.622</em></div>
     <div class="foot"><p>33 ms against 5.6 s, for almost the same ranking quality (nDCG@10).</p><p><button type="button" class="btn">Run again</button> <a class="open" href="#retrieval">See the study</a></p></div>
   </div>
 </section>
 
 <section class="lab more" data-ground="white">
-  <h2>More work</h2>
+  <h2>More projects</h2>
   <div class="tiles">
     <a href="#secops" class="t-red"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M20 75H95M205 75H280" class="l"/><path d="M150 25a50 50 0 1 1-48 36" class="l"/><path d="M92 74l9-16 13 13z" class="f"/><circle cx="150" cy="75" r="20" class="f"/><circle cx="20" cy="75" r="9" class="f"/><path d="M268 63l12 12-12 12" class="l"/></svg><h3>SecOps AI Copilot</h3><p>A LangGraph agent that triages security findings, criticises its own analysis, then drafts the fix and the ticket.</p></a>
     <a href="#self" class="t-lilac"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M20 75H280" class="d"/><g class="f"><rect x="50" y="75" width="44" height="16"/><rect x="128" y="75" width="44" height="2.5"/><rect x="206" y="54" width="44" height="21"/></g><g class="x"><text x="72" y="112">4B 48.4%</text><text x="150" y="112">12B 49.9%</text><text x="228" y="112">27B 52.1%</text></g></svg><h3>Do LLMs recognise their own outputs?</h3><p>First results on Gemma: no better than a coin toss, even at 27B.</p></a>
@@ -183,7 +227,7 @@
 <section class="lab oss" id="open-source" data-ground="lilac">
   <div class="copy">
     <h2>Six bugs found in libraries other people use.</h2>
-    <p>I proposed a fix for each one in December 2026. All six pull requests are under review.</p>
+    <p>I proposed a fix for each one. All six are under review.</p>
   </div>
   <ul>
     <li><a href="https://github.com/embeddings-benchmark/mteb/pull/6551"><b>mteb</b><span>Two tasks numbered their labels in a random order, so average precision changed between runs. The fix sorts them first.</span><i>#6551</i></a></li>
@@ -209,7 +253,7 @@
 <!-- ===== Case studies: opened from the links above, one address each (#edf, #thesis…) ===== -->
 <dialog class="sheet" id="edf" aria-labelledby="edf-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="edf-t">EDF Trading · Applied AI Engineer</h2><p class="s-meta">Optimisation &amp; Trading division · Paris · Sep 2026 – now</p><p class="s-line">An agentic analyst for energy traders: it finds the concept across thousands of pages of documentation, picks the right table among several hundred, computes, charts and cites every number. Architecture chosen through research on real usage.</p><p class="s-tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">bge-m3</span><span class="tag">SQLite FTS5</span><span class="tag">hybrid retrieval</span><span class="tag">pandas · SQL</span><span class="tag">GitHub Actions</span></p></header>
+  <header><h2 id="edf-t">EDF · AI analyst for energy data</h2><p class="s-meta">Optimisation &amp; Trading Division · Applied AI engineer · Paris</p><p class="s-line">An AI analyst for forecasters, production optimisers and market analysts: it finds the concept across thousands of pages of documentation, picks the right table among several hundred, computes, charts and cites every number. Architecture chosen through research on real usage.</p><p class="s-tags"><span class="tag">Google ADK</span><span class="tag">Gemini</span><span class="tag">bge-m3</span><span class="tag">SQLite FTS5</span><span class="tag">hybrid retrieval</span><span class="tag">pandas · SQL</span><span class="tag">GitHub Actions</span></p></header>
   <div class="body">
       <div class="grid2">
         <div>
@@ -221,6 +265,7 @@
             <li>A two-level knowledge layer: reviewed semantic cards (every column with its unit, grain, business rules, pitfalls, a ready-made join) over the full raw documentation.</li>
             <li>A five-stage table resolver mixing lexical and dense signals, where meaning can confirm a table but never choose it alone.</li>
             <li>A four-tier memory that keeps raw data out of the model context.</li>
+            <li>Safety by design: a request to change data is refused before it reaches the model, and a number that cannot be traced to the data is masked.</li>
           </ul>
         </div>
         <div>
@@ -280,7 +325,7 @@
       <text class="g" x="490" y="28">indexes</text>
       <rect class="box code" x="490" y="44" width="190" height="64" rx="8"/><text class="t" x="506" y="70">Full-text FTS5</text><text class="s" x="506" y="90">sections, BM25</text>
       <rect class="box llm" x="490" y="124" width="190" height="64" rx="8"/><text class="t" x="506" y="150">Dense bge-m3</text><text class="s" x="506" y="170">chunks, cosine</text>
-      <rect class="box code" x="490" y="204" width="190" height="64" rx="8"/><text class="t" x="506" y="230">Inverted index</text><text class="s" x="506" y="250">word → tables, ~1 ms</text>
+      <rect class="box code" x="490" y="204" width="190" height="64" rx="8"/><text class="t" x="506" y="230">Inverted index</text><text class="s" x="506" y="250">word → tables, 1 ms</text>
       <path class="e" d="M450,96C470,96 470,76 488,76" marker-end="url(#m7)"/><path class="e" d="M450,96C470,96 470,156 488,156" marker-end="url(#m7)"/><path class="e" d="M450,216C470,216 470,236 488,236" marker-end="url(#m7)"/>
       <rect class="grp" x="720" y="14" width="270" height="420" rx="10"/><text class="g" x="736" y="36">table resolver · find_table</text>
       <rect class="box code" x="736" y="48" width="238" height="58" rx="7"/><text class="t" x="750" y="70">0 · Decompose</text><text class="s" x="750" y="90">entity → filter, measure → search</text>
@@ -316,10 +361,10 @@
 
       <h3>Architecture research: five options, one chosen</h3>
       <div class="fig">
-        <div class="cap"><span>October multi-agent vs November hybrid agent</span><span>model calls per numeric question</span></div>
-        <svg viewBox="0 0 1000 250" role="img" aria-label="Version 1, shipped in October: an orchestrator delegating to four specialist agents (documentation, data store, analysis, visualisation) and three planners, about 20 model calls per numeric question. Version 2, November: one hybrid agent calling deterministic tools, find table, then read, compute and chart chained in one call, then answer: 3 calls.">
+        <div class="cap"><span>first version, eight agents, against the current one</span><span>model calls per numeric question</span></div>
+        <svg viewBox="0 0 1000 250" role="img" aria-label="Version 1: an orchestrator delegating to four specialist agents (documentation, data store, analysis, visualisation) and three planners, 20 model calls per numeric question. Version 2: one hybrid agent calling deterministic tools, find table, then read, compute and chart chained in one call, then answer: 3 calls.">
       <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
-      <text class="g" x="20" y="22">v1 · orchestrator, 4 specialists, 3 planners · October</text>
+      <text class="g" x="20" y="22">v1 · orchestrator, 4 specialists, 3 planners</text>
       <rect class="box llm" x="20" y="95" width="130" height="56" rx="8"/><text class="t" x="34" y="120">Orchestrator</text><text class="s" x="34" y="138">routes, re-plans</text>
       <rect class="box llm" x="200" y="36" width="150" height="40" rx="7"/><text class="t" x="214" y="61">Documentation</text>
       <rect class="box llm" x="200" y="86" width="150" height="40" rx="7"/><text class="t" x="214" y="111">Data store</text>
@@ -328,9 +373,9 @@
       <path class="e" d="M150,123C175,123 175,56 198,56" marker-end="url(#m2)"/><path class="e" d="M150,123C175,123 175,106 198,106" marker-end="url(#m2)"/><path class="e" d="M150,123C175,123 175,156 198,156" marker-end="url(#m2)"/><path class="e" d="M150,123C175,123 175,206 198,206" marker-end="url(#m2)"/>
       <rect class="box code" x="395" y="95" width="80" height="56" rx="8"/><text class="t" x="414" y="128">tools</text>
       <path class="e" d="M350,56C372,56 372,118 393,118" marker-end="url(#m2)"/><path class="e" d="M350,106C372,106 372,120 393,120"/><path class="e" d="M350,156C372,156 372,124 393,124"/><path class="e" d="M350,206C372,206 372,128 393,128"/>
-      <text class="big" x="395" y="190">≈ 20 calls</text>
+      <text class="big" x="395" y="190">20 calls</text>
       <line class="axis" x1="525" y1="20" x2="525" y2="235" stroke-dasharray="3 5"/>
-      <text class="g" x="560" y="22">v2 · one agent, fine tools, chained reads · November</text>
+      <text class="g" x="560" y="22">v2 · one agent, fine tools, chained reads</text>
       <rect class="box llm" x="560" y="95" width="130" height="56" rx="8"/><text class="t" x="574" y="120">Agent</text><text class="s" x="574" y="138">plans, picks</text>
       <rect class="box code" x="740" y="45" width="150" height="40" rx="7"/><text class="t" x="754" y="70">find table</text>
       <rect class="box code" x="740" y="103" width="150" height="40" rx="7"/><text class="t" x="754" y="128">read, compute, chart</text>
@@ -343,7 +388,7 @@
       <table class="cmp" style="margin-top:14px">
         <thead><tr><th>Architecture</th><th>Calls</th><th>Why it loses or wins</th></tr></thead>
         <tbody>
-          <tr><td>Orchestrator, 4 specialists, 3 planners</td><td class="n">≈ 20</td><td>Dependent chain: each specialist rephrases, re-chooses a tool the host already has, and adds a way to fail.</td></tr>
+          <tr><td>Orchestrator, 4 specialists, 3 planners</td><td class="n">20</td><td>Dependent chain: each specialist rephrases, re-chooses a tool the host already has, and adds a way to fail.</td></tr>
           <tr><td>Fixed workflow (classifier, then pipeline)</td><td class="n">2</td><td>Cannot chain documentation and data, resume a follow-up, or correct a step.</td></tr>
           <tr><td>Plan everything, then execute</td><td class="n">2</td><td>Plans without knowing the real columns; nothing recovers a wrong step.</td></tr>
           <tr><td>One agent, fine-grained tools</td><td class="n">5</td><td>Flexible and verifiable, but one round trip per step when the chain is known.</td></tr>
@@ -357,7 +402,7 @@
         <div class="kpi"><strong>÷ 1.7</strong><span>median time to answer an analyst</span></div>
         <div class="kpi"><strong>20 → 3</strong><span>model calls for a numeric question</span></div>
       </div>
-      <p class="note">Measured on real analyst conversations, October against November 2026. Relative figures only; the data is internal.</p>
+      <p class="note">Measured on real analyst conversations, first version against the current one. Relative figures only; the data is internal.</p>
 
       <h3>Full stack</h3>
       <div class="scroll"><table class="spec">
@@ -374,7 +419,7 @@
 
 <dialog class="sheet" id="andera" aria-labelledby="andera-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="andera-t">Andera Partners · Data &amp; AI Engineer</h2><p class="s-meta">Private equity · Paris · Sep 2025 – Aug 2026 · work-study</p><p class="s-line">Only engineer in a new Digital &amp; Data team: built the data platform from scratch (about 30 sources, 150+ dbt models, ~100 daily users), then the AI layer on top: a RAG pipeline over deal documents and agents on the gold layer.</p><p class="s-tags"><span class="tag">Airbyte</span><span class="tag">S3</span><span class="tag">PySpark</span><span class="tag">dbt</span><span class="tag">PostgreSQL</span><span class="tag">Airflow · MWAA</span><span class="tag">RAG · pgvector</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Dust</span></p></header>
+  <header><h2 id="andera-t">Andera Partners · Data &amp; AI platform from scratch</h2><p class="s-meta">Private equity · Data &amp; AI engineer · Paris</p><p class="s-line">Only engineer in a new Digital &amp; Data team: built the data and AI platform from scratch (30 sources, 150+ dbt models, 100 daily users), then the AI layer on top: a RAG pipeline over deal documents and agents on the gold layer.</p><p class="s-tags"><span class="tag">Airbyte</span><span class="tag">S3</span><span class="tag">PySpark</span><span class="tag">dbt</span><span class="tag">PostgreSQL</span><span class="tag">Airflow · MWAA</span><span class="tag">RAG · pgvector</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Dust</span></p></header>
   <div class="body">
       <div class="grid2">
         <div>
@@ -383,7 +428,7 @@
           <h3>What I built</h3>
           <ul>
             <li>The platform end to end: ingestion, raw storage, Spark processing, dbt layers from staging to gold, PostgreSQL serving, orchestration and CI/CD.</li>
-            <li>A deterministic ESG engine: about 50 dbt tables and 200+ business rules in code for 250 portfolio companies, around 600 documents per campaign, fully auditable.</li>
+            <li>A deterministic ESG engine: 50 dbt tables and 200+ business rules in code for 250 portfolio companies, 600 documents per campaign, fully auditable.</li>
             <li>A RAG pipeline over deal documents (annual reports, term sheets, due diligence reports): classification and key-term extraction with embeddings in pgvector, evaluated on retrieval precision and answer faithfulness before rollout, then monitored in production.</li>
             <li>The agentic layer: Dust agents on the gold tables, then native LangChain / LangGraph agents behind an MCP server exposing gold tables and dbt docs as tools. The agent plans, queries, analyses and proposes analyses.</li>
           </ul>
@@ -402,9 +447,9 @@
       <h3>Architecture</h3>
       <div class="fig">
         <div class="cap"><span>sources → ingest → dbt → gold → reporting, ESG, agents</span><span class="legend"><span><i style="border-color:#f0633f;background:#ffe9e2"></i>agents</span><span><i style="border-color:#5a9bd3;background:#e3f1ff"></i>transform</span><span><i style="border-color:#9281e0;background:#efeaff"></i>storage</span><span><i style="border-color:#d9a800;background:#fff4cc"></i>rules</span></span></div>
-        <svg viewBox="0 0 1000 560" role="img" aria-label="About thirty sources are ingested by ELT connectors into object storage and Spark jobs, transformed by more than 150 dbt models from staging to intermediate to gold, and served from an indexed PostgreSQL gold layer. Consumers: BI for about 100 daily users, a deterministic ESG rules engine, and an agentic layer where an MCP server exposes gold tables and dbt documentation as tools to a LangGraph agent and to Dust agents. Operations: Airflow on MWAA, Docker, CI/CD with dbt build and tests, IAM and secrets, Lambda automations.">
+        <svg viewBox="0 0 1000 560" role="img" aria-label="Thirty sources are ingested by ELT connectors into object storage and Spark jobs, transformed by more than 150 dbt models from staging to intermediate to gold, and served from an indexed PostgreSQL gold layer. Consumers: BI for 100 daily users, a deterministic ESG rules engine, and an agentic layer where an MCP server exposes gold tables and dbt documentation as tools to a LangGraph agent and to Dust agents. Operations: Airflow on MWAA, Docker, CI/CD with dbt build and tests, IAM and secrets, Lambda automations.">
       <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
-      <text class="g" x="20" y="28">~30 sources</text>
+      <text class="g" x="20" y="28">30 sources</text>
       <rect class="box" x="20" y="42" width="150" height="40" rx="7"/><text class="t" x="34" y="67">CRMs ×3</text>
       <rect class="box" x="20" y="92" width="150" height="40" rx="7"/><text class="t" x="34" y="117">Accounting</text>
       <rect class="box" x="20" y="142" width="150" height="40" rx="7"/><text class="t" x="34" y="167">Investor platform</text>
@@ -427,7 +472,7 @@
       <rect class="box data" x="615" y="190" width="150" height="80" rx="8"/><text class="t" x="629" y="216">PostgreSQL gold</text><text class="s" x="629" y="236">indexed views</text><text class="s" x="629" y="251">read-only roles</text>
       <path class="e" d="M565,239C590,239 590,230 613,230" marker-end="url(#m3)"/>
       <text class="g" x="800" y="28">consumers</text>
-      <rect class="box" x="800" y="40" width="180" height="58" rx="8"/><text class="t" x="814" y="64">BI &amp; reporting</text><text class="s" x="814" y="83">~100 daily users</text>
+      <rect class="box" x="800" y="40" width="180" height="58" rx="8"/><text class="t" x="814" y="64">BI &amp; reporting</text><text class="s" x="814" y="83">100 daily users</text>
       <rect class="box esg" x="800" y="112" width="180" height="58" rx="8"/><text class="t" x="814" y="136">ESG rules engine</text><text class="s" x="814" y="155">200+ rules, 250 portcos</text>
       <rect class="grp" x="790" y="190" width="200" height="236" rx="10"/><text class="g" x="804" y="210">agentic layer</text>
       <rect class="box code" x="805" y="222" width="170" height="58" rx="7"/><text class="t" x="819" y="246">MCP server</text><text class="s" x="819" y="265">gold + docs as tools</text>
@@ -448,9 +493,9 @@
       </div>
       <h3>Results</h3>
       <div class="kpis">
-        <div class="kpi"><strong>~30</strong><span>sources unified into one governed gold layer</span></div>
+        <div class="kpi"><strong>30</strong><span>sources unified into one governed gold layer</span></div>
         <div class="kpi"><strong>150+</strong><span>dbt models, tested and documented</span></div>
-        <div class="kpi"><strong>~100</strong><span>people using the platform every day</span></div>
+        <div class="kpi"><strong>100</strong><span>people using the platform every day</span></div>
       </div>
       <h3>Full stack</h3>
       <div class="scroll"><table class="spec">
@@ -466,7 +511,7 @@
 
 <dialog class="sheet" id="clutcher" aria-labelledby="clutcher-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="clutcher-t">Data Clutcher · Data Science Consultant</h2><p class="s-meta">Consulting · Apr – Aug 2025 · internship</p><p class="s-line">Client-facing data science across several clients: scoring and anomaly-detection models, campaign forecasting for esports channels, and a deep-learning logo detector in PyTorch.</p><p class="s-tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">PyTorch</span><span class="tag">forecasting</span><span class="tag">computer vision</span><span class="tag">client delivery</span></p></header>
+  <header><h2 id="clutcher-t">Data Clutcher · Data Science Consultant</h2><p class="s-meta">Consulting · Internship</p><p class="s-line">Client-facing data science across several clients: scoring and anomaly-detection models, campaign forecasting for esports channels, and a deep-learning logo detector in PyTorch.</p><p class="s-tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">PyTorch</span><span class="tag">forecasting</span><span class="tag">computer vision</span><span class="tag">client delivery</span></p></header>
   <div class="body">
       <div class="grid2">
         <div>
@@ -495,9 +540,9 @@
 
 <dialog class="sheet" id="thesis" aria-labelledby="thesis-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="thesis-t">What does reinforcement learning really teach a search agent? <span class="badge">arXiv submission · endorsed</span></h2><p class="s-meta">MSc research · Université Paris Dauphine-PSL · 2026</p><p class="s-line">It makes the agent more reliable without widening what it can solve. One try of the RL-trained agent is worth about 1.5 tries of its base model, and a few hours of supervised fine-tuning recover the same gain.</p><p class="s-tags"><span class="tag">Search-R1</span><span class="tag">Qwen2.5-3B</span><span class="tag">vLLM</span><span class="tag">LoRA</span><span class="tag">BM25 · E5 · FAISS</span><span class="tag">pass@k</span></p></header>
+  <header><h2 id="thesis-t">What does reinforcement learning really teach a search agent? <span class="badge">arXiv submission · endorsed</span></h2><p class="s-meta">MSc research · Université Paris Dauphine-PSL</p><p class="s-line">It makes the agent more reliable without widening what it can solve. One try of the RL-trained agent is worth 1.5 tries of its base model, and a few hours of supervised fine-tuning recover the same gain.</p><p class="s-tags"><span class="tag">Search-R1</span><span class="tag">Qwen2.5-3B</span><span class="tag">vLLM</span><span class="tag">LoRA</span><span class="tag">BM25 · E5 · FAISS</span><span class="tag">pass@k</span></p></header>
   <div class="body">
-      <p>Preprint being submitted to arXiv, endorsed by my thesis supervisor. Public Search-R1 checkpoints are compared with their exact starting model on 500 multi-hop questions, 32 tries each, with an analysis plan frozen before the runs: about 520,000 trajectories on free Kaggle GPUs.</p>
+      <p>Preprint being submitted to arXiv, endorsed by my thesis supervisor. Public Search-R1 checkpoints are compared with their exact starting model on 500 multi-hop questions, 32 tries each, with an analysis plan frozen before the runs: 520,000 trajectories on free Kaggle GPUs.</p>
       <h3>Main result · the gap closes as tries accumulate</h3>
       <div style="overflow-x:auto"><div class="scroll"><table class="cmp">
         <thead><tr><th>HotpotQA, 3B models</th><th>Solved at the first try</th><th>Solved within 32 tries</th><th>One try is worth</th></tr></thead>
@@ -513,7 +558,7 @@
         <li><b>Out of distribution</b> (2WikiMultiHopQA), the frozen rule reports an expansion for GRPO, but the exchange rate written down beforehand explains it within 0.3 points.</li>
         <li><b>At 7B,</b> the GRPO agent does not beat its base model, even at the first try.</li>
       </ul>
-      <p class="note">With 500 questions, the test excludes an expansion above about 5 points, not one of 2 to 3 points.</p>
+      <p class="note">With 500 questions, the test excludes an expansion above 5 points, not one of 2 to 3 points.</p>
       <h3>Preliminary study · exact match (%), six systems on the same corpus and questions</h3>
       <div class="fig">
         <div class="cap"><span>100 questions per dataset · 1,200 trajectories</span><span class="legend"><span><i style="border-color:#d3d7de;background:#d3d7de"></i>NQ</span><span><i style="border-color:#969dab;background:#969dab"></i>TriviaQA</span><span><i style="border-color:#f0421a;background:#f0421a"></i>RL-trained</span></span></div>
@@ -561,7 +606,7 @@
 
 <dialog class="sheet" id="quant" aria-labelledby="quant-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="quant-t">What survives? Cross-sectional returns, volatility and portfolios</h2><p class="s-meta">Independent quant research · S&amp;P 500, 2010–2025 · completed</p><p class="s-line">A point-in-time research pipeline on free data only, with every experiment pre-registered and all 89 strategy trials counted. Almost no return signal survives; machine learning helps on volatility, but a better forecast is not a better risk model.</p><p class="s-tags"><span class="tag">SEC EDGAR</span><span class="tag">LightGBM</span><span class="tag">PyTorch · LSTM</span><span class="tag">attention</span><span class="tag">LLM embeddings</span><span class="tag">deflated Sharpe</span><span class="tag">cvxpy</span></p></header>
+  <header><h2 id="quant-t">What survives? Cross-sectional returns, volatility and portfolios</h2><p class="s-meta">Independent quant research · S&amp;P 500 · completed</p><p class="s-line">A point-in-time research pipeline on free data only, with every experiment pre-registered and all 89 strategy trials counted. Almost no return signal survives; machine learning helps on volatility, but a better forecast is not a better risk model.</p><p class="s-tags"><span class="tag">SEC EDGAR</span><span class="tag">LightGBM</span><span class="tag">PyTorch · LSTM</span><span class="tag">attention</span><span class="tag">LLM embeddings</span><span class="tag">deflated Sharpe</span><span class="tag">cvxpy</span></p></header>
   <div class="body">
       <h3>Key findings</h3>
       <div class="kpis">
@@ -609,7 +654,7 @@
 
 <dialog class="sheet" id="retrieval" aria-labelledby="retrieval-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="retrieval-t">Retrieval for French RAG on energy reports</h2><p class="s-meta">Research note · 2026</p><p class="s-line">Fifteen lexical, dense and hybrid retrievers on 2,225 pages and 308 queries in six languages. Hybrid reaches nDCG@10 0.610 at 33 ms, against 0.622 at 5.6 s with a reranker.</p><p class="s-tags"><span class="tag">BM25</span><span class="tag">BGE-M3</span><span class="tag">Solon</span><span class="tag">CSLS</span><span class="tag">bootstrap tests</span></p></header>
+  <header><h2 id="retrieval-t">Retrieval for French RAG on energy reports</h2><p class="s-meta">Research note</p><p class="s-line">Fifteen lexical, dense and hybrid retrievers on 2,225 pages and 308 queries in six languages. Hybrid reaches nDCG@10 0.610 at 33 ms, against 0.622 at 5.6 s with a reranker.</p><p class="s-tags"><span class="tag">BM25</span><span class="tag">BGE-M3</span><span class="tag">Solon</span><span class="tag">CSLS</span><span class="tag">bootstrap tests</span></p></header>
   <div class="body">
       <div class="fig" style="margin-top:8px"><svg viewBox="0 0 1000 200" role="img" aria-label="A query in one of six languages, optionally rewritten by a local LLM, goes to a lexical BM25 retriever and a dense encoder. A weighted fusion tuned per language combines them, an optional reranker reorders, and the top ten pages are returned. Hybrid reaches nDCG@10 0.610 at 33 milliseconds; with the reranker 0.622 at 5.6 seconds.">
         <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
@@ -651,7 +696,7 @@
 
 <dialog class="sheet" id="comparia" aria-labelledby="comparia-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="comparia-t">Compar:IA hackathon · auditing an LLM arena</h2><p class="s-meta">Hackathon · Paris-Dauphine · June 2026</p><p class="s-line">Goodhart effects in the French public LLM arena: no stylistic convergence on a fixed cohort, but a measurable vulnerability to formatting and length.</p><p class="s-tags"><span class="tag">Bradley-Terry</span><span class="tag">LLM-as-judge</span><span class="tag">counterfactuals</span><span class="tag">Hugging Face datasets</span></p></header>
+  <header><h2 id="comparia-t">Compar:IA hackathon · auditing an LLM arena</h2><p class="s-meta">Hackathon · Paris-Dauphine</p><p class="s-line">Goodhart effects in the French public LLM arena: no stylistic convergence on a fixed cohort, but a measurable vulnerability to formatting and length.</p><p class="s-tags"><span class="tag">Bradley-Terry</span><span class="tag">LLM-as-judge</span><span class="tag">counterfactuals</span><span class="tag">Hugging Face datasets</span></p></header>
   <div class="body">
       <ul>
         <li>Monthly diversity on a densified fixed cohort to separate real convergence from composition effects.</li>
@@ -664,7 +709,7 @@
 
 <dialog class="sheet" id="fraud" aria-labelledby="fraud-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="fraud-t">Real-time fraud detection</h2><p class="s-meta">Streaming ML · MLOps · December 2026</p><p class="s-line">A payment-scoring service that decides in milliseconds, notices when the traffic changes, retrains itself and swaps the model without restarting. Built around the production loop, not a record score.</p><p class="s-tags"><span class="tag">Redpanda · Kafka API</span><span class="tag">Redis</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span><span class="tag">MLflow</span><span class="tag">Evidently</span><span class="tag">Prometheus · Grafana</span></p></header>
+  <header><h2 id="fraud-t">Real-time fraud detection</h2><p class="s-meta">Streaming ML · MLOps</p><p class="s-line">A payment-scoring service that decides in milliseconds, notices when the traffic changes, retrains itself and swaps the model without restarting. Built around the production loop, not a record score.</p><p class="s-tags"><span class="tag">Redpanda · Kafka API</span><span class="tag">Redis</span><span class="tag">LightGBM</span><span class="tag">FastAPI</span><span class="tag">MLflow</span><span class="tag">Evidently</span><span class="tag">Prometheus · Grafana</span></p></header>
   <div class="body">
       <div class="fig" style="margin-top:8px"><svg viewBox="0 0 1000 300" role="img" aria-label="Payments go from a generator to a feature worker that keeps state in Redis, then to a scoring API running LightGBM, which publishes accept, review or block decisions. A drift monitor reads the enriched stream, retrains a challenger and registers it in MLflow; the scoring API hot-reloads the promoted version.">
         <defs><marker id="m9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8A93A6"/></marker></defs>
@@ -703,7 +748,7 @@
 
 <dialog class="sheet" id="serving" aria-labelledby="serving-t">
   <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
-  <header><h2 id="serving-t">LLM serving on low-cost GPUs</h2><p class="s-meta">Inference benchmark · December 2026 · in progress</p><p class="s-line">What matters when serving an open LLM on NVIDIA T4s: latency, throughput and quality of Qwen2.5 1.5B, 3B and 7B under vLLM. So far, 4-bit AWQ shows no measurable quality loss on the 7B.</p><p class="s-tags"><span class="tag">vLLM</span><span class="tag">Qwen2.5</span><span class="tag">AWQ · GPTQ</span><span class="tag">lm-evaluation-harness</span><span class="tag">Kaggle T4</span></p></header>
+  <header><h2 id="serving-t">LLM serving on low-cost GPUs</h2><p class="s-meta">Inference benchmark · in progress</p><p class="s-line">What matters when serving an open LLM on NVIDIA T4s: latency, throughput and quality of Qwen2.5 1.5B, 3B and 7B under vLLM. So far, 4-bit AWQ shows no measurable quality loss on the 7B.</p><p class="s-tags"><span class="tag">vLLM</span><span class="tag">Qwen2.5</span><span class="tag">AWQ · GPTQ</span><span class="tag">lm-evaluation-harness</span><span class="tag">Kaggle T4</span></p></header>
   <div class="body">
       <h3>Findings so far</h3>
       <div class="kpis">
@@ -738,17 +783,17 @@
       <div class="grid2">
         <div>
           <h3>Why it exists</h3>
-          <p>Search 1,000 trading rules on pure noise and the best one shows an annualised Sharpe ratio of about 1.0. A naive significance test calls it real in 66% of the markets; the deflated Sharpe ratio, which counts the trials, in none. Out of sample, the rule earns nothing.</p>
+          <p>Search 1,000 trading rules on pure noise and the best one shows an annualised Sharpe ratio of 1.0. A naive significance test calls it real in 66% of the markets; the deflated Sharpe ratio, which counts the trials, in none. Out of sample, the rule earns nothing.</p>
           <h3>What is inside</h3>
           <ul>
             <li>Sharpe statistics robust to fat tails and autocorrelation, bootstrap intervals, tests of equal Sharpe ratios.</li>
             <li>Selection bias and multiple testing: deflated Sharpe, Reality Check, SPA, Romano-Wolf StepM.</li>
-            <li>Purged and combinatorial cross-validation: with overlapping labels, shuffled K-fold inflates accuracy by 13 to 23 points; purging brings the bias to about zero.</li>
+            <li>Purged and combinatorial cross-validation: with overlapping labels, shuffled K-fold inflates accuracy by 13 to 23 points; purging brings the bias to zero.</li>
           </ul>
         </div>
         <div>
           <h3>Best of N noise rules, in sample and out</h3>
-          <div class="fig"><img src="assets/quantskeptic/mining_noise_sharpe.png" alt="Sharpe ratio of the best of N noise rules: it grows to about 1.0 in sample as N reaches 1,000 and stays near 0 out of sample" style="width:100%;height:auto;display:block" loading="lazy"></div>
+          <div class="fig"><img src="assets/quantskeptic/mining_noise_sharpe.png" alt="Sharpe ratio of the best of N noise rules: it grows to 1.0 in sample as N reaches 1,000 and stays near 0 out of sample" style="width:100%;height:auto;display:block" loading="lazy"></div>
         </div>
       </div>
       <h3>Engineering</h3>

@@ -6,7 +6,7 @@
   // ---------- ground colour follows the section on screen ----------
   const theme = $('meta[name=theme-color]');
   const grounds = { signal: '#ff5a36', petrol: '#0b3338', lilac: '#cbbeff', white: '#ffffff', yellow: '#ffd23e', night: '#17131f', sky: '#a9d8ff' };
-  const areas = [['#contact', $('#contact')], ['#open-source', $('#open-source')], ['#projects', $('#projects')], ['#research', $('#research')], ['#work', $('#work')]];
+  const areas = [['#contact', $('#contact')], ['#open-source', $('#open-source')], ['#projects', $('#projects')], ['#research', $('#research')], ['#work', $('#work')], ['#path', $('#path')]];
   const look = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     document.body.dataset.ground = e.target.dataset.ground; theme.content = grounds[e.target.dataset.ground];
@@ -28,7 +28,7 @@
     buttons.forEach(b => b.addEventListener('click', () => { touched = true; set(+b.dataset.s); }));
     set(0);
     // show the first state, then the change, once
-    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); setTimeout(() => { if (!touched) set(1); }, stage.dataset.form === 'agents' ? 9500 : 4500); }, { threshold: .6 });
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); setTimeout(() => { if (!touched) set(1); }, stage.dataset.form === 'agents' ? 9500 : 5500); }, { threshold: .6 });
     io.observe(stage);
   });
   function count(el, to) {
@@ -81,7 +81,7 @@
     const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     const cs = getComputedStyle(cv), ink = '#1c1600', hot = '#c4183f', n = nTries(), P = (IS + OOS) / KEEP, upto = Math.max(1, Math.round(P * drawn));
-    const x = i => i / P * w, y = v => h * .5 - v / 125 * h * .5, cut = x(IS / KEEP);
+    const x = i => i / P * w, span = Math.max(125, market.curves[best].reduce((a, v) => Math.max(a, Math.abs(v)), 0) * 1.12), y = v => h * .5 - v / span * h * .5, cut = x(IS / KEEP);
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
     g.fillStyle = 'rgba(28,22,0,.09)'; g.fillRect(cut, 0, w - cut, h);
     g.strokeStyle = ink; g.lineWidth = 1; g.globalAlpha = Math.max(.07, Math.min(.5, 14 / n));
@@ -142,6 +142,6 @@
     d.addEventListener('click', e => { if (e.target === d && e.clientX < d.getBoundingClientRect().left) d.close(); });
   });
   $$('a[href^="#"]').forEach(a => { const d = sheets.find(s => '#' + s.id === a.getAttribute('href')); if (d) a.addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', '#' + d.id); sync(); }); });
-  if (location.hash === '#experience') location.replace('#work'); // address used by the previous version
+  if (location.hash === '#experience') location.replace('#path'); // address used by the previous version
   addEventListener('hashchange', sync); addEventListener('popstate', sync); sync();
 })();
