@@ -96,8 +96,9 @@
     // three steps of a career, each drawn as what it was about
     path: {
       prepare(st) {
-        const q = Math.min(st.w / 3 * .62, st.h * .86);
-        st.points = [[st.w * .14, st.h * .62, q * .74], [st.w * .48, st.h * .53, q * .88], [st.w * .84, st.h * .47, q]];
+        const q = Math.min(st.w / 3 * .62, st.h * .86), li = [...document.querySelectorAll('.steps li')].map(e => e.getBoundingClientRect());
+        const row = li[0].top === li[2].top, x = k => row ? li[k].left + li[k].width / 2 - st.x : st.w * [.14, .48, .84][k]; // above its own card
+        st.points = [[x(0), st.h * .62, q * .74], [x(1), st.h * .53, q * .88], [x(2), st.h * .47, q]];
       },
       at(i, st, t, dt) {
         const p = st.points, r3 = R3[i];
@@ -117,35 +118,60 @@
         } else { // an agent and the tools around it
           const c = i % 9;
           if (c < 4) { o.x = cx + GX[i] * q * .2; o.y = cy + GY[i] * q * .2; o.h = 1; }
-          else if (c < 7) { const n = i % 6, a = n / 6 * TAU + t * .25; o.x = cx + Math.cos(a) * q * .42 + GX[i] * q * .075; o.y = cy + Math.sin(a) * q * .42 + GY[i] * q * .075; }
-          else { const n = i % 6, a = n / 6 * TAU + t * .25, u = .2 + ((R1[i] + t * .4) % 1) * .17; o.x = cx + Math.cos(a) * q * u + GX[i]; o.y = cy + Math.sin(a) * q * u + GY[i]; o.s = 1.8; }
+          else if (c < 7) { const n = (i / 9 | 0) % 6, a = n / 6 * TAU + t * .25; o.x = cx + Math.cos(a) * q * .42 + GX[i] * q * .075; o.y = cy + Math.sin(a) * q * .42 + GY[i] * q * .075; }
+          else { const n = (i / 9 | 0) % 6, a = n / 6 * TAU + t * .25, u = .2 + ((R1[i] + t * .4) % 1) * .17; o.x = cx + Math.cos(a) * q * u + GX[i]; o.y = cy + Math.sin(a) * q * u + GY[i]; o.s = 1.8; }
         }
       }
     },
 
-    // First version: a question bounces between eight agents, 20 calls.
-    // Now: find the table, draw and compute, answer.
+    // Three views of the EDF system: its architecture, the first multi-agent version, one question answered
     agents: {
+      // the architecture is laid out in CSS; the particles draw its frames and wires
+      wires: ['q gate', 'gate agent', 'agent docs', 'agent table', 'agent read', 'agent calc', 'agent mem', 'agent trace', 'docs critic', 'table critic', 'read critic', 'calc critic', 'critic ans'],
+      tour: [['q', 'A question arrives, in French'], ['gate', 'A request to change data is refused here, before any model call'], ['agent', 'The agent plans and writes typed tool calls'], ['docs', 'Full-text and vector search, merged by rank fusion'], ['table', 'Five stages to choose one table among hundreds'], ['read', 'The data is read, never written'], ['calc', 'Code does the maths in a sandbox, not the model'], ['mem', 'Results stay outside the context, the agent keeps pointers'], ['critic', 'Each number is compared with the data, or masked'], ['ans', 'The answer leaves with its chart and sources'], ['trace', 'The whole turn is recorded, to be evaluated']],
+      from: { gate: 'q gate', agent: 'gate agent', docs: 'agent docs', table: 'agent table', read: 'agent read', calc: 'agent calc', mem: 'agent mem', critic: 'calc critic', ans: 'critic ans', trace: 'agent trace' },
+      layout(st) {
+        const box = {};
+        st.boxes = [...st.el.querySelectorAll('.node')].map((el, k) => { const w = el.offsetWidth, h = el.offsetHeight; return box[el.dataset.n] = { el, k, w, h, x: el.offsetLeft - w / 2, y: el.offsetTop - h / 2 }; });
+        st.links = this.wires.map(id => {
+          const [a, b] = id.split(' ').map(n => box[n]), ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+          const side = Math.abs(bx - ax) > (a.w + b.w) / 2; // side by side, or one above the other
+          return { id, side, x0: side ? ax + Math.sign(bx - ax) * a.w / 2 : ax, y0: side ? ay : ay + Math.sign(by - ay) * a.h / 2, x1: side ? bx - Math.sign(bx - ax) * b.w / 2 : bx, y1: side ? by : by - Math.sign(by - ay) * b.h / 2 };
+        });
+      },
       nodes: [[.5, .5], [.2, .12], [.5, .05], [.8, .12], [.9, .5], [.8, .86], [.5, .94], [.2, .86]],
       names: ['the orchestrator', 'the documentation agent', 'the data agent', 'the analysis agent', 'the chart agent', 'a planner', 'a planner', 'a planner'],
       walk: [0, 7, 0, 1, 0, 2, 6, 2, 0, 3, 5, 3, 0, 4, 0, 2, 0, 3, 4, 0],
       steps: ['Find the right table among hundreds', 'Read it, compute, draw the chart', 'Answer, with the source of each number'],
       bars: Array.from({ length: 28 }, (_, k) => .42 + .2 * Math.sin(k * .9) + .14 * Math.sin(k * .31 + 1)),
-      prepare(st) { st.points = []; this.mean = this.bars.reduce((a, b) => a + b) / this.bars.length; st.el.style.setProperty('--avg', (.92 - this.mean * 1.02) * 100 + '%'); },
+      prepare(st) { st.points = []; this.layout(st); this.mean = this.bars.reduce((a, b) => a + b) / this.bars.length; st.el.style.setProperty('--avg', (.92 - this.mean * 1.02) * 100 + '%'); },
       tick(st, dt) {
-        const one = st.state === 1, last = one ? 3 : 20;
-        st.head = (st.head || 0) + dt * (one ? .36 : 2.4);
-        if (st.head > last + (one ? .8 : 2.2) || st.was !== st.state) { st.head = 0; st.was = st.state; }
-        if (still) st.head = last - .5;
+        const mode = st.state, last = [this.tour.length, 20, 3][mode];
+        st.head = (st.head || 0) + dt * [.5, 2.4, .36][mode];
+        if (st.head > last + [.6, 2.2, .8][mode] || st.was !== mode) { st.head = 0; st.was = mode; }
+        if (still) st.head = mode ? last - .5 : 2;
         const n = Math.min(last - 1, st.head | 0);
-        if (n === st.n && one === st.one) return;
-        st.n = n; st.one = one; st.el.dataset.step = one ? n : '';
+        if (n === st.n && mode === st.mode) return;
+        st.n = n; st.mode = mode; st.el.dataset.step = mode === 2 ? n : '';
+        st.live = this.tour[n]?.[0]; st.wire = this.from[st.live];
+        st.boxes.forEach(b => b.el.classList.toggle('on', mode === 0 && b.el.dataset.n === st.live));
         document.getElementById('calls').textContent = n + 1;
-        document.getElementById('callsay').textContent = one ? this.steps[n] : n === 19 ? 'The answer, at last' : `The question goes to ${this.names[this.walk[n]]}`;
+        document.getElementById('callsay').textContent = mode === 0 ? this.tour[n][1] : mode === 2 ? this.steps[n] : n === 19 ? 'The answer, after 20 model calls' : `Model call to ${this.names[this.walk[n]]}`;
       },
       at(i, st, t) {
         const r3 = R3[i];
-        if (st.state === 1) {
+        if (st.state === 0) {
+          if (r3 < .42) { // frames
+            const b = st.boxes[i % st.boxes.length], on = b.el.dataset.n === st.live, g = on ? 5 : 2;
+            let d = (R1[i] + t * .02) % 1 * 2 * (b.w + b.h), x, y;
+            if (d < b.w) { x = d; y = 0; } else if ((d -= b.w) < b.h) { x = b.w; y = d; } else if ((d -= b.h) < b.w) { x = b.w - d; y = b.h; } else { x = 0; y = b.h - (d - b.w); }
+            o.x = b.x + x + GX[i] * g; o.y = b.y + y + GY[i] * g; o.s = on ? 3 : 2; o.h = on ? 1 : 0; o.a = on ? 1 : .8; return;
+          }
+          const l = st.links[i % st.links.length], on = l.id === st.wire, u = (R1[i] + t * (on ? .55 : .1)) % 1, e = u * u * (3 - 2 * u);
+          o.x = l.x0 + (l.x1 - l.x0) * (l.side ? u : e); o.y = l.y0 + (l.y1 - l.y0) * (l.side ? e : u);
+          const g = on ? 4.5 : 1.6; o.x += GX[i] * g; o.y += GY[i] * g; o.s = on ? 3.2 : 1.9; o.h = on ? 1 : 0; o.a = on ? 1 : .5; o.jump = u < .03; return;
+        }
+        if (st.state === 2) {
           if (st.n < 1) { // hundreds of tables, one is right
             const cols = 26, rows = 13, k = r3 > .93 && st.head > .45 ? 175 : i % (cols * rows), cw = st.w / cols, ch = st.h * .9 / rows, hit = k === 175, big = hit && st.head > .45, z = Math.min(cw, ch) * (big ? 2.6 : .62);
             o.x = (k % cols + .5) * cw + (R1[i] - .5) * z; o.y = st.h * .05 + ((k / cols | 0) + .5) * ch + (R2[i] - .5) * z;

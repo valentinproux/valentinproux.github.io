@@ -5,7 +5,7 @@
 
   // ---------- ground colour follows the section on screen ----------
   const theme = $('meta[name=theme-color]');
-  const grounds = { signal: '#ff5a36', petrol: '#0b3338', lilac: '#cbbeff', white: '#ffffff', yellow: '#ffd23e', night: '#17131f', sky: '#a9d8ff' };
+  const grounds = { signal: '#ff5a36', petrol: '#0b3338', lilac: '#cbbeff', white: '#ffffff', yellow: '#ffd23e', pink: '#ffc4d9', night: '#17131f', sky: '#a9d8ff' };
   const areas = [['#contact', $('#contact')], ['#open-source', $('#open-source')], ['#projects', $('#projects')], ['#research', $('#research')], ['#work', $('#work')], ['#path', $('#path')]];
   const look = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -14,6 +14,14 @@
     $$('.dock a').forEach(a => { const on = here && a.getAttribute('href') === here[0]; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   }), { rootMargin: '-50% 0px -50% 0px' });
   $$('main>section[data-ground],footer[data-ground]').forEach(s => look.observe(s));
+
+  // the menu steps aside while reading down, and comes back on the way up
+  const dock = $('.dock'); let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 200;
+    if (Math.abs(y - lastY) < 6) return;
+    dock.classList.toggle('away', y > lastY && y > innerHeight * .5 && !end); lastY = y;
+  }, { passive: true });
 
   // ---------- before / after switches ----------
   $$('.viz').forEach(viz => {
@@ -27,8 +35,9 @@
     };
     buttons.forEach(b => b.addEventListener('click', () => { touched = true; set(+b.dataset.s); }));
     set(0);
+    if (stage.dataset.form === 'agents') return; // three views to choose from
     // show the first state, then the change, once
-    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); setTimeout(() => { if (!touched) set(1); }, stage.dataset.form === 'agents' ? 9500 : 5500); }, { threshold: .6 });
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); setTimeout(() => { if (!touched) set(1); }, 5500); }, { threshold: .6 });
     io.observe(stage);
   });
   function count(el, to) {
